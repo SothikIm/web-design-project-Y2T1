@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="homestyle.css">
+  <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+  <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700;800&display=swap"
+    />
+  <title>Topup Store</title>
+</head>
+<body>
+  <main>
+      <!-- ===== HERO ===== -->
+      <section class="hero">
+        <div class="hero-glow hero-glow-one"></div>
+        <div class="hero-glow hero-glow-two"></div>
+
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="dot"></span>
+              <span
+                data-en="Fast, safe &amp; trusted"
+                data-km="លឿន សុវត្ថិភាព និងគួរឱ្យទុកចិត្ត"
+                >Fast, safe &amp; trusted</span
+              >
+            </div>
+            <h1
+              data-en="Power up your game."
+              data-km="បញ្ចូលថាមពលហ្គេមរបស់អ្នក។"
+            >
+              Power up your game.
+            </h1>
+            <p
+              data-en="Instant game credits at prices made for Cambodian players. No account required."
+              data-km="ក្រេឌីតហ្គេមភ្លាមៗ ក្នុងតម្លៃសមរម្យសម្រាប់អ្នកលេងកម្ពុជា។ មិនចាំបាច់មានគណនីទេ។"
+            >
+              Instant game credits at prices made for Cambodian players. No
+              account required.
+            </p>
+            <a class="primary-cta" href="#games">
+              <span data-en="Choose your game" data-km="ជ្រើសរើសហ្គេមរបស់អ្នក"
+                >Choose your game</span
+              >
+              <svg width="18" height="18" viewBox="0 0 24 24">
+                <path d="M5 12h14M14 7l5 5-5 5"></path>
+              </svg>
+            </a>
+          </div>
+
+          <!-- container that store the 3 small boxes -->
+          <div class="hero-visual">
+            <!-- MLBB -LOGO_small-->
+            <div class="floating-card card-one">
+              <div class="game-logo game-logo-mlbb">
+                <img
+                  alt="Mobile Legends: Bang Bang logo"
+                  src="../asset/mlbb_logo.jpg"
+                />
+              </div>
+              <span>+172</span>
+            </div>
+            <!-- ------- -->
+
+            <!-- Magic chess-LOGO_small-->
+            <div class="floating-card card-two">
+              <div class="game-logo game-logo-mcgg">
+                <img
+                  alt="Magic Chess: Go Go logo"
+                  src="../asset/mcgg_logo.png"
+                />
+              </div>
+              <span>+325</span>
+            </div>
+            <!-- ------- -->
+
+            <!-- PUBG-LOGO_small-->
+            <div class="floating-card card-three">
+              <div class="game-logo game-logo-pubg">
+                <img alt="PUBG Mobile logo" src="../asset/pubg_logo.webp" />
+              </div>
+              <span>+660</span>
+            </div>
+            <!-- ------- -->
+
+            <!-- Lighting-LOGO_in the middle of the small 3 logo-->
+            <div class="visual-center">
+              <span class="material-symbols-outlined">
+                bolt
+              </span>
+            </div>
+            <!-- ------- -->
+
+            <!-- the rounded circle background-->
+            <span class="visual-ring ring-one"></span>
+            <span class="visual-ring ring-two"></span>
+            <!-- ------- -->
+          </div>
+          <!-- --------------------------------------------------- -->
+        </div>
+
+        <div class="container trust-row">
+          <div>
+            <span class="material-symbols-outlined">
+              bolt
+            </span>
+            <span data-en="Instant delivery" data-km="ដឹកជូនភ្លាមៗ"
+              >Instant delivery</span>
+          </div>
+          <div>
+            <span class="material-symbols-outlined">
+              verified_user
+            </span>
+            <span data-en="Secure payment" data-km="ការទូទាត់មានសុវត្ថិភាព"
+              >Secure payment</span
+            >
+          </div>
+          <div>
+            <span class="material-symbols-outlined">
+              headset_mic
+            </span>
+            <span data-en="Local support" data-km="ជំនួយក្នុងស្រុក"
+              >Local support</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== GAMES ===== -->
+      <section class="games-section" id="games">
+        <div class="container">
+          <div class="section-heading">
+            <span
+              class="section-kicker"
+              data-en="TOP UP"
+              data-km="បញ្ចូលទឹកប្រាក់"
+              >TOP UP</span
+            >
+            <h2 data-en="Choose your game" data-km="ជ្រើសរើសហ្គេមរបស់អ្នក">
+              Choose your game
+            </h2>
+            <p
+              data-en="Select a title to start your top-up."
+              data-km="ជ្រើសរើសហ្គេមមួយ ដើម្បីចាប់ផ្តើមបញ្ចូលទឹកប្រាក់។"
+            >
+              Select a title to start your top-up.
+            </p>
+          </div>
+
+          <div class="game-grid" id="gamesContainer"></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./js/home.js"></script>
+</body>
+</html>
