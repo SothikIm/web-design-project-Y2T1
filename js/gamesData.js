@@ -16,7 +16,11 @@ const games = [
   gameColor: "#9965f4",
   gameLogo: "./asset/mcgg_logo.png",
   gamePackages: {
-
+    // diamonds: price$
+    tokens:{
+      80: 0.99,
+      160:195
+    },
   }
 },
 {
