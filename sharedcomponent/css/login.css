@@ -9,7 +9,7 @@ button {
 }
 
 /* ===== SHARED HOME THEME (from home.css) ===== */
-:root {
+body {
   --background: #f7f8fc;
   --surface: #fff;
   --surface-soft: #f1f3f9;

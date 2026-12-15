@@ -19,7 +19,7 @@ body {
 }
 
 /* ===== COLORS ===== */
-:root {
+body {
   --background: #f7f8fc;
   --surface: #fff;
   --surface-soft: #f1f3f9;
@@ -43,20 +43,9 @@ body {
   letter-spacing: -0.6px;
 }
 
-.brand img {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-}
 
 .brand > span:last-child > span {
   color: var(--primary);
-}
-
-/* ===== KHMER ===== */
-body.khmer .brand {
-  letter-spacing: 0;
-  line-height: 1.4;
 }
 
 /* ===== FOOTER ===== */
@@ -66,10 +55,9 @@ body.khmer .brand {
   background: var(--surface);
 }
 
-.site-footer > .container {
+/* .site-footer > .container {
   width: calc(100% - 48px);
-  max-width: none;
-}
+} */
 
 .footer-content {
   min-height: 170px;
@@ -82,7 +70,7 @@ body.khmer .brand {
 .footer-content p {
   color: var(--muted);
   font-size: 10px;
-  margin-left: 0;
+  margin-left: 5px;
 }
 
 
@@ -180,7 +168,7 @@ body.dark .site-footer {
   }
 
   .footer-content p {
-    margin-left: 0;
+    margin-left: 5px;
   }
 
   .site-footer{
