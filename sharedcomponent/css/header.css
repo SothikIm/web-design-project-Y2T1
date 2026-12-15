@@ -1,0 +1,164 @@
+/* ===== BASIC ===== */
+* {
+  box-sizing: border-box;
+}
+
+/* ===== COLORS ===== */
+body {
+  --background: #f7f8fc;
+  --surface: #fff;
+  --surface-soft: #f1f3f9;
+  --text: #171928;
+  --muted: #73778b;
+  --border: #e5e7ef;
+  --primary: #6255e7;
+  --primary-dark: #4c40cc;
+  --header: rgba(255, 255, 255, 0.88);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Manrope", "Noto Sans Khmer", sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  padding: 0 24px;
+}
+
+/* ===== HEADER ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 74px;
+  width: 100%;
+  border-bottom: 1px solid var(--border);
+  background: var(--header);
+  backdrop-filter: blur(18px);
+}
+
+.header-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.brand img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.brand > span:last-child > span {
+  color: var(--primary);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.text-link {
+  padding: 9px 12px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  color: var(--primary);
+}
+
+.icon-button,
+.language-button {
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.icon-button {
+  width: 38px;
+}
+
+.language-button {
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.login-button {
+  height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 11px;
+  color: #fff;
+  background: var(--primary);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.login-button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+/* ===== DARK MODE ===== */
+body.dark {
+  --background: #101116;
+  --surface: #181a21;
+  --surface-soft: #20222b;
+  --text: #f4f4f7;
+  --muted: #9b9eac;
+  --border: #2b2e38;
+  --primary: #8a7df2;
+  --primary-dark: #7568e6;
+  --header: rgba(16, 17, 22, 0.84);
+}
+
+body.dark .site-header {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* ===== PHONES (600px and smaller) ===== */
+@media (max-width: 600px) {
+  .container {
+    padding: 0 16px;
+}
+
+  .site-header {
+    height: 64px;
+  }
+}
