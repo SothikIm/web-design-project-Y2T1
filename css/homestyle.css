@@ -16,6 +16,7 @@ button,
 input {
   font: inherit;
 }
+
 button {
   cursor: pointer;
 }
@@ -45,10 +46,10 @@ body.dark {
 }
 
 .container {
-  max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
 }
+
 .visual-center,
 .card-arrow,
 .game-art,
@@ -71,8 +72,9 @@ body.dark {
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 76px 0 48px;
+  padding: 76px 0 0;
 }
+
 .hero-glow {
   position: absolute;
   border-radius: 50%;
@@ -115,7 +117,7 @@ body.dark {
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
-.dot {
+.dot { 
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -241,7 +243,7 @@ h1 {
   padding: 32px 16px;
   color: var(--muted);
 }
-.trust-row > div {
+.trust-row > div:not(:first-child) {
   border-left: 1px solid var(--border);
 }
 /* ===== GAMES SECTION ===== */
@@ -378,7 +380,7 @@ body.khmer .section-kicker {
   }
 }
 /* ===== PHONES (600px and smaller) ===== */
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   .container {
     padding: 0 16px;
   }
@@ -438,10 +440,10 @@ body.khmer .section-kicker {
     flex-direction: column;
   }
   .trust-row > div {
-    justify-content: flex-start;
+    justify-content: center;
     padding: 20px 16px;
   }
-  .trust-row > div + div {
+  .trust-row > div {
     border-left: none;
     border-top: 1px solid var(--border);
   }
@@ -456,9 +458,7 @@ body.khmer .section-kicker {
     height: 150px;
     border-radius: 36px;
   }
-}
 
-@media (max-width: 700px) {
   #games .game-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
@@ -470,5 +470,4 @@ body.khmer .section-kicker {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
-
 }

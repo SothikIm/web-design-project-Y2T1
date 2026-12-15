@@ -44,7 +44,7 @@ const games = [
     passes: {
       "Weekly Pass": 1.69
     },
-  }
+  },
 },
 {
   id: 3,

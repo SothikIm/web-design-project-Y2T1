@@ -24,12 +24,6 @@ function lightenColor(hex, amount = 0.95) {
         .join("");
 }
 
-function getBestComboColor(hex) {
-    const lighter = lightenColor(hex, 0.4);
-
-    return `linear-gradient(135deg, ${lighter}, ${hex})`;
-}
-
 games.forEach(game => {
     gamesContainer.innerHTML += `
         <a
