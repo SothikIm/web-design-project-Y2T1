@@ -3,6 +3,7 @@ import { getGames } from "./storage.js";
 const params = new URLSearchParams(window.location.search);
 const gameId = Number(params.get("id"));
 const game = getGames().find(g => g.id === gameId );
+// Do not modify any lines above this
 
 // Modify your code here
 if(game){
@@ -12,3 +13,5 @@ if(game){
 }else{
   document.querySelector(".container").innerHTML += "<p> Game not found. </p>";
 }
+
+document.getElementById("gameLogo").setAttribute("src", game.gameLogo);
