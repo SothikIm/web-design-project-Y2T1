@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Games - Admin - topupStore</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700;800&display=swap"/>
+    <link rel="stylesheet" href="./css/game_control.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  </head>
+  <body>
+    <!-- Admin panel: one page per section. The sidebar links between the pages;
+         the current page's link has .active + aria-current="page". -->
+    <div class="admin">
+      <aside class="admin-sitebar"></aside>
+      <div class="admin-body">
+        <main class="admin-main">
+          <!-- ===== GAMES — One card per game. 'Add game' / 'Edit' open #modal-game. .toggle is a switch (add/remove .on and aria-checked). ===== -->
+          <section class="admin-section" data-section="games">
+            <div class="admin-stack">
+              <div class="toolbar">
+                <span class="spacer"></span>
+                <button class="primary-button">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 5v14M5 12h14"></path>
+                  </svg>
+                  <span data-en="Add game" data-km="បន្ថែមហ្គេម">Add game</span>
+                </button>
+              </div>
+              <div class="admin-game-grid" id="gameGrid"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ============ POPUPS (hidden by default; remove the hidden attribute to show) ============ -->
+
+    <!-- Add / edit game. For editing, change the title to 'Edit MLBB', fill the fields and show the Delete game button. -->
+    <div class="modal-backdrop" id="modal-game" hidden>
+      <div class="modal-card modal-wide" role="dialog" aria-modal="true">
+        <button class="modal-close" aria-label="Close">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+        <h2 data-en="Add a game" data-km="បន្ថែមហ្គេម">Add a game</h2>
+        <p
+          class="modal-sub"
+          data-en="Add the game, then set up its packages and prices."
+          data-km="បន្ថែមហ្គេម រួចកំណត់កញ្ចប់ និងតម្លៃរបស់វា។"
+        >
+          Add the game, then set up its packages and prices.
+        </p>
+        <form>
+          <div class="logo-row">
+            <div class="game-logo game-logo-preview" style="--game: #6255e7" id="gameModalLogo">
+              <span class="game-logo-fallback">NE</span>
+            </div>
+            <div>
+              <label class="secondary-button file-button"
+                ><svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <circle cx="9" cy="10" r="2"></circle>
+                  <path d="m3 17 5-5 4 4 3-3 6 6"></path>
+                </svg>
+                <span data-en="Upload logo" data-km="បញ្ចូលរូបសញ្ញា"
+                  >Upload logo</span
+                ><input accept="image/*" type="file" /></label
+              ><small
+                class="muted block"
+                data-en="Square PNG, JPG or WebP, under 600 KB."
+                data-km="រូបភាពការ៉េ PNG, JPG ឬ WebP ក្រោម 600 KB។"
+                >Square PNG, JPG or WebP, under 600 KB.</small
+              >
+            </div>
+          </div>
+          <div class="form-grid">
+            <label for="shortName"
+              ><span data-en="Short name" data-km="ឈ្មោះកាត់">Short name</span
+              ><input
+                placeholder="e.g. FF"
+                data-en-placeholder="e.g. FF"
+                data-km-placeholder="ឧ. FF"
+                maxlength="8" id="shortName"/></label
+            ><label for="currency"
+              ><span data-en="In-game currency" data-km="រូបិយប័ណ្ណក្នុងហ្គេម"
+                >In-game currency</span
+              ><input
+                placeholder="e.g. Diamonds"
+                data-en-placeholder="e.g. Diamonds"
+                data-km-placeholder="ឧ. Diamonds" id="currency"/></label
+            ><label class="span-2" for="englishTitle"
+              ><span data-en="Title (English)" data-km="ចំណងជើង (អង់គ្លេស)"
+                >Title (English)</span
+              ><input
+                placeholder="e.g. Free Fire"
+                data-en-placeholder="e.g. Free Fire"
+                data-km-placeholder="ឧ. Free Fire" id="englishTitle"/></label
+            ><label class="span-2" for="khmerTitle"
+              ><span data-en="Title (Khmer)" data-km="ចំណងជើង (ខ្មែរ)"
+                >Title (Khmer)</span
+              ><input
+                placeholder="Shown when the store is in Khmer"
+                data-en-placeholder="Shown when the store is in Khmer"
+                data-km-placeholder="បង្ហាញនៅពេលហាងប្រើភាសាខ្មែរ" id="khmerTitle" /></label
+              >
+            <div class="bottom">
+              <label for="pickColor">
+                <span data-en="Accent color" data-km="ពណ៌សម្គាល់"
+                  >Accent color
+                </span>
+                <div class="color-field">
+                  <input type="color" value="#6255e7" id="pickColor"/>
+                  <span id="pickColorValue">#6255e7</span>
+                </div>
+              </label>
+              <label class="check-row" for="checkServerId"
+                ><input type="checkbox" id="checkServerId"/><span
+                  data-en="Ask players for a Server ID"
+                  data-km="សួរអ្នកលេងរក Server ID"
+                  >Ask players for a Server ID</span
+                ></label
+              >
+            </div>
+          </div>
+          <div class="modal-actions">
+            <span class="spacer"></span
+            ><button
+              type="button"
+              class="secondary-button"
+              data-en="Cancel"
+              data-km="បោះបង់"
+              id="cancelBtn"
+            >
+              Cancel</button
+            ><button
+              type="submit"
+              class="primary-button"
+              data-en="Add game"
+              data-km="បន្ថែមហ្គេម"
+            >
+              Add game
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script type="module" src="./js/gameControl.js"></script>
+  </body>
+</html>
