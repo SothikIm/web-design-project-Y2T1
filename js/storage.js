@@ -4,14 +4,14 @@ import Game from './gameClass.js';
 const STORAGE_GAME_KEY = "games";
 
 export function getGames(){
-    const saveGames = localStorage.getItem(STORAGE_GAME_KEY);
-
-    if(saveGames === null){
-        localStorage.setItem(STORAGE_GAME_KEY, JSON.stringify(games));
-        return games;
+    // localStorage.removeItem(STORAGE_GAME_KEY);
+    const saved = localStorage.getItem(STORAGE_GAME_KEY);
+    let gamesData = saved ? JSON.parse(saved): null;
+    if(!Array.isArray(gamesData)){
+        gamesData = games;
+        saveGames(gamesData);
     }
-
-    return JSON.parse(saveGames).map(game => new Game(game));
+    return gamesData.map(game => new Game(game));
 }
 
 export function saveGames(games){
@@ -27,7 +27,7 @@ export function addGame(game){
 export function updateGame(id, updateData){
     const games = getGames();
     const updateGame = games.map(game => {
-        game.id === id ? {...game, ...updateData} : game
+        return game.id === id ? {...game, ...updateData} : game
     });
     saveGames(updateGame);
 }
