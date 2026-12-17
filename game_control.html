@@ -74,13 +74,13 @@
         >
           Add the game, then set up its packages and prices.
         </p>
-        <form>
+        <form id="modalForm">
           <div class="logo-row">
             <div class="game-logo game-logo-preview" style="--game: #6255e7" id="gameModalLogo">
               <span class="game-logo-fallback">NE</span>
             </div>
             <div>
-              <label class="secondary-button file-button"
+              <label class="secondary-button file-button" for="inputImg"
                 ><svg
                   width="16"
                   height="16"
@@ -98,7 +98,7 @@
                 </svg>
                 <span data-en="Upload logo" data-km="បញ្ចូលរូបសញ្ញា"
                   >Upload logo</span
-                ><input accept="image/*" type="file" /></label
+                ><input accept="image/*" type="file" id="inputImg"/></label
               ><small
                 class="muted block"
                 data-en="Square PNG, JPG or WebP, under 600 KB."
@@ -114,21 +114,21 @@
                 placeholder="e.g. FF"
                 data-en-placeholder="e.g. FF"
                 data-km-placeholder="ឧ. FF"
-                maxlength="8" id="shortName"/></label
+                maxlength="8" id="shortName" required/></label
             ><label for="currency"
               ><span data-en="In-game currency" data-km="រូបិយប័ណ្ណក្នុងហ្គេម"
                 >In-game currency</span
               ><input
                 placeholder="e.g. Diamonds"
                 data-en-placeholder="e.g. Diamonds"
-                data-km-placeholder="ឧ. Diamonds" id="currency"/></label
+                data-km-placeholder="ឧ. Diamonds" id="currency" required/></label
             ><label class="span-2" for="englishTitle"
               ><span data-en="Title (English)" data-km="ចំណងជើង (អង់គ្លេស)"
                 >Title (English)</span
               ><input
                 placeholder="e.g. Free Fire"
                 data-en-placeholder="e.g. Free Fire"
-                data-km-placeholder="ឧ. Free Fire" id="englishTitle"/></label
+                data-km-placeholder="ឧ. Free Fire" id="englishTitle" required/></label
             ><label class="span-2" for="khmerTitle"
               ><span data-en="Title (Khmer)" data-km="ចំណងជើង (ខ្មែរ)"
                 >Title (Khmer)</span
@@ -171,6 +171,7 @@
               class="primary-button"
               data-en="Add game"
               data-km="បន្ថែមហ្គេម"
+              id="modalBtn"
             >
               Add game
             </button>
