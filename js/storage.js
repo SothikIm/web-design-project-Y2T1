@@ -27,7 +27,7 @@ export function addGame(game){
 export function updateGame(id, updateData){
     const games = getGames();
     const updateGame = games.map(game => {
-        return game.id === id ? {...game, ...updateData} : game
+        return game.id === id ? {...game, ...updateData} : game;
     });
     saveGames(updateGame);
 }

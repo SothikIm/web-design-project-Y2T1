@@ -1,7 +1,7 @@
 // Game.js
 export default class Game {
   static gameCount = 0;
-  constructor({ id=null, title, shortTitle, gameColor, gameLogo, currency, gamePackages=null, needServerId=false ,khmerTitle=null }) {
+  constructor({ id=null, title, shortTitle, gameColor, gameLogo, currency, gamePackages=null, needServerId=false ,khmerTitle=null, action=true }) {
     this.id = id || Game.gameCount + 1;
     Game.gameCount = Math.max(Game.gameCount, this.id);
     this.title = title;
@@ -12,6 +12,7 @@ export default class Game {
     this.gamePackages = gamePackages ? gamePackages : {};
     this.needServerId = needServerId;
     this.khmerTitle = khmerTitle;
+    this.action = action;
   }
 
   get allPrices(){

@@ -1,4 +1,5 @@
 import Game from "./gameClass.js";
+import games from "./gamesData.js";
 import gs from "./storage.js";
 
 const gameGrid = document.getElementById("gameGrid"); 
@@ -21,7 +22,7 @@ const addGameToGrid = (game) => {
         <button
             type="button"
             role="switch"
-            class="toggle on"
+            class="toggle ${game.action ? 'on' : ''}"
         >
             <i></i>
         </button>
@@ -78,35 +79,34 @@ const gameCurrency = document.getElementById("currency");
 const modalBtn = document.getElementById("modalBtn");
 const inputImg = document.getElementById("inputImg");
 
-function validForm(){
-    function checkValidity(input){
-        if(input.value === ""){
-            input.setCustomValidity("Please enter a valid value.");
-            input.reportValidity();
-        }else{
-            input.setCustomValidity("");
-        }
-    }
-    shortName.value = shortName.value.trim();
-    currency.value = currency.value.trim();
-    englishTitle.value = englishTitle.value.trim();
-    khmerTitle.value = khmerTitle.value.trim();
-    checkValidity(shortName);
-    checkValidity(currency);
-    checkValidity(englishTitle);
-    // checkValidity(khmerTitle);
+function getImgBase64(file){
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+    });
 }
 
-function createGame({title, shortTitle, gameColor, currency, khmerTitle=null}) {
+function validForm(){
+    shortName.value = shortName.value.trim();
+    gameCurrency.value = gameCurrency.value.trim();
+    englishTitle.value = englishTitle.value.trim();
+    khmerTitle.value = khmerTitle.value.trim();
+
+    return modalForm.reportValidity();
+}
+
+function createGame({title, shortTitle, gameColor, currency, khmerTitle=null, gameLogo=null}) {
     const game = new Game({
         title: title,
         shortTitle: shortTitle,
         gameColor: gameColor,
         currency: currency,
         khmerTitle: khmerTitle,
+        gameLogo: gameLogo
     });
     gs.addGame(game);
-    addGameToGrid(game);
 }
 
 const primaryBtn = document.querySelector(".primary-button");
@@ -116,14 +116,15 @@ modalClose.addEventListener("click", closeModal);
 const cancelBtn = document.getElementById("cancelBtn");
 cancelBtn.addEventListener("click", closeModal);
 
-
+let editGame = null;
 
 function openModal(game){
+    editGame = game;
     if(game != null){
         document.querySelector(".modal-card h2").textContent = `Edit ${game.shortTitle}`;
         document.querySelector(".modal-sub").textContent = "Changes show in the store right away.";
         document.getElementById("gameModalLogo").innerHTML = `${game.gameLogo
-                ? `<img src="${game.gameLogo}" alt="${game.title}'s logo" />`
+                ? `<img src="${game.gameLogo}" alt="${game.title}'s logo" id="modalImgLogo"/>`
                 : `<span class="game-logo-fallback">${game.shortTitle}</span>`
             };`
         shortName.value = game.shortTitle;
@@ -143,22 +144,6 @@ function openModal(game){
         else
             checkServerId.checked = false;
         modalBtn.textContent = "Edit Game";
-        modalForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            validForm();
-            console.log("HEllo");
-            gs.updateGame(game.id, {
-                id: game.id,
-                title: englishTitle.value || game.title, 
-                shortTitle: shortName.value || game.shortTitle,
-                gameColor: pickColor.value || game.pickColor,
-                currency: currency.value || game.currency,
-                khmerTitle: khmerTitle.value==="" ? khmerTitle.value : null,
-                gameLogo: inputImg.value || game.gameLogo,
-            });
-            closeModal();
-            renderGame();
-        });
     }else{
         document.querySelector(".modal-card h2").textContent = `Add a game`;
         document.querySelector(".modal-sub").textContent = "Add the game, then set up its packages and prices.";
@@ -177,21 +162,57 @@ function openModal(game){
         const checkServerId = document.getElementById("checkServerId");
         checkServerId.checked = false;
         modalBtn.textContent = "Add Game";
-        modalForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            validForm();
-            createGame({
-                title: englishTitle.value, 
-                shortTitle: shortName.value,
-                gameColor: pickColor.value,
-                currency: currency.value,
-                khmerTitle: khmerTitle.value==="" ? khmerTitle.value : null,
-            });
-            closeModal();
-        });
     }
     modalGame.hidden = false;
 }
+
+inputImg.addEventListener("change", async () => {
+    const file = inputImg.files[0];
+    if(!file) return;
+    const gameModalLogo = document.getElementById("gameModalLogo");
+    let img = gameModalLogo.querySelector("img");
+    let span = gameModalLogo.querySelector("span");
+    if(!img) {
+        if(span) gameModalLogo.removeChild(span);
+        img = document.createElement("img");
+        gameModalLogo.appendChild(img);
+    }
+    img.src = URL.createObjectURL(file);
+});
+
+modalForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    validForm();
+    let gameLogo = editGame?.gameLogo || null;
+    console.log(inputImg.files[0]);
+    if(inputImg.files.length > 0){
+        gameLogo = await getImgBase64(inputImg.files[0]);
+    }
+    if(!editGame){
+        createGame({
+            title: englishTitle.value, 
+            shortTitle: shortName.value,
+            gameColor: pickColor.value,
+            currency: currency.value,
+            khmerTitle: khmerTitle.value==="" ? khmerTitle.value : null,
+            gameLogo: gameLogo,
+        });
+    }else{
+        e.preventDefault();
+        validForm();
+        gs.updateGame(editGame.id, {
+            title: englishTitle.value, 
+            shortTitle: shortName.value,
+            gameColor: pickColor.value,
+            currency: currency.value,
+            khmerTitle: khmerTitle.value==="" ? khmerTitle.value : null,
+            gameLogo: gameLogo,
+        });
+    }
+    closeModal();
+    renderGame();
+    console.log(gs.getGames());
+});
 
 function closeModal(){
     modalGame.hidden = true;
@@ -206,15 +227,6 @@ modalGame.addEventListener("click", (event) => {
 
 
 renderGame();
-// const editBtn = gameGrid.querySelectorAll(".edit-btn");
-// editBtn.forEach(btn => {
-//     btn.addEventListener("click", (e) => {
-//         const card = e.target.closest(".card");
-//         const game = gs.getGames().filter(game => game.id === Number(card.dataset.id))[0];
-//         console.log(game);
-//         openModal(game);
-//     });
-// });
 
 gameGrid.addEventListener("click", e => {
     if(!e.target.closest(".edit-btn")) return;
@@ -223,3 +235,25 @@ gameGrid.addEventListener("click", e => {
     console.log(game);
     openModal(game);
 })
+
+const toggleBtn = document.querySelectorAll(".card .toggle");
+toggleBtn.forEach(btn => {
+    btn.addEventListener("click", (e) => {
+        const id = Number(e.target.closest(".card").dataset.id);
+        const game = gs.getGames().find(g => g.id === id);
+        game.action = !game.action;
+        gs.updateGame(id, {action: game.action});
+        if(game.action)
+            btn.classList.add("on");
+        else
+            btn.classList.remove("on");
+    });
+});
+
+const packageBtn = document.querySelectorAll(".card .packages-btn");
+packageBtn.forEach(btn => {
+    btn.addEventListener("click", () => {
+        console.log("Hello");
+        location.href = "./pageLink.html";
+    });
+});
