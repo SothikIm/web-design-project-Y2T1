@@ -386,9 +386,15 @@ body.dark .icon-button:hover {
   color: var(--muted);
 }
 
+.input-img img{
+  transform: translateX(50%);
+  cursor: pointer;
+}
+
 .edit-table input[type="text"],
 .edit-table input:not([type]),
-.edit-table input[inputmode] {
+.edit-table input[inputmode],
+.package-type {
   width: 110px;
   height: 36px;
   padding: 0 10px;
