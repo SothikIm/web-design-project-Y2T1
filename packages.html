@@ -24,68 +24,31 @@
           <section class="admin-section" data-section="packages">
             <div class="admin-stack">
               <div class="game-tabs" role="tablist">
-                <!-- <button role="tab" aria-selected="true" class="active" style="--game: #5b7cff">
-                  <div class="game-logo game-logo-mlbb" style="--game: #5b7cff">
-                    <img alt="Mobile Legends: Bang Bang logo" src="../../asset/mlbb_logo.jpg" />
-                  </div>
-                  <span>MLBB</span><small>8</small>
-                </button>
-                <button role="tab" aria-selected="false" class="" style="--game: #9965f4">
-                  <div class="game-logo game-logo-mcgg" style="--game: #9965f4">
-                    <img alt="Magic Chess: Go Go logo" src="../../asset/mcgg_logo.png" />
-                  </div>
-                  <span>MCGG</span><small>8</small></button
-                ><button role="tab" aria-selected="false" class="" style="--game: #e69a2e">
-                  <div class="game-logo game-logo-pubg" style="--game: #e69a2e">
-                    <img alt="PUBG Mobile logo" src="../../asset/pubg_logo.webp" />
-                  </div>
-                  <span>PUBG</span><small>6</small>
-                </button> -->
               </div>
               <section class="card flush">
-                <div class="card-head padded">
-                  <div>
-                    <h2>Mobile Legends: Bang Bang</h2>
-                    <p data-en="Prices in USD · amounts in Diamonds. Popular packages also appear in the &quot;Popular choices&quot; row." data-km="តម្លៃជា USD · ចំនួនជា ពេជ្រ។ កញ្ចប់ពេញនិយមក៏បង្ហាញក្នុងជួរ «ជម្រើសពេញនិយម» ផងដែរ។">
-                      Prices in USD · amounts in Diamonds. Popular packages also appear in the "Popular
-                      choices" row.
-                    </p>
-                  </div>
-                  <div class="head-actions">
-                    <button class="secondary-button" data-en="Sort by amount" data-km="តម្រៀបតាមចំនួន">Sort by amount</button
-                    ><button class="secondary-button">
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M12 5v14M5 12h14"></path>
-                      </svg>
-                      <span data-en="Add package" data-km="បន្ថែមកញ្ចប់">Add package</span>
-                    </button>
-                  </div>
-                </div>
+                <div class="card-head padded" id="cardHeader"></div>
                 <div class="table-wrap">
-                  <table class="data-table edit-table">
+                  <table class="data-table edit-table" id="tableData">
                     <thead>
                       <tr>
-                        <th data-en="Amount (Diamonds)" data-km="ចំនួន (ពេជ្រ)">Amount (Diamonds)</th>
-                        <th data-en="Bonus" data-km="ប្រាក់រង្វាន់">Bonus</th>
-                        <th data-en="Price (USD)" data-km="តម្លៃ (USD)">Price (USD)</th>
-                        <th data-en="Per $1" data-km="ក្នុង $1">Per $1</th>
-                        <th class="center" data-en="Popular" data-km="ពេញនិយម">Popular</th>
-                        <th class="center" data-en="On sale" data-km="កំពុងបញ្ចុះតម្លៃ">On sale</th>
-                        <th aria-label="Delete"></th>
+                        <th>Image for package</th>
+                        <th>Amount</th>
+                        <th>Bonus</th>
+                        <th>Price (USD)</th>
+                        <th>Package Type</th>
+                        <th class="center">Popular</th>
+                        <th class="center">On sale</th>
+                        <th></th>
                       </tr>
                     </thead>
                     <tbody>
-                      <tr class="">
+                      <tr>
+                        <td class="input-img">
+                          <label for="img">
+                            <img src="./asset/mcgg_logo.png" alt="" width="50px">
+                            <input type="file" id="img" accept="images/*" hidden>
+                          </label>
+                        </td>
                         <td><input inputmode="numeric" placeholder="0" aria-label="Amount" value="86" /></td>
                         <td><input inputmode="numeric" placeholder="—" aria-label="Bonus" value="8" /></td>
                         <td>
@@ -94,7 +57,14 @@
                             ><input inputmode="decimal" placeholder="0.00" aria-label="Price" value="1.49" />
                           </div>
                         </td>
-                        <td class="muted">63</td>
+                        <td>
+                          <select name="package-type" id="packageType" class="package-type">
+                            <option value="currency">Diamonds</option>
+                            <option value="passes">Weekly Diamond</option>
+                            <option value="passes">Weekly Elite Pack</option>
+                            <option value="passes">Twilight Pass</option>
+                          </select>
+                        </td>
                         <td class="center"><input aria-label="Popular" type="checkbox" checked="" /></td>
                         <td class="center">
                           <button
@@ -125,7 +95,7 @@
                           </button>
                         </td>
                       </tr>
-                      <tr class="">
+                      <!-- <tr class="">
                         <td><input inputmode="numeric" placeholder="0" aria-label="Amount" value="172" /></td>
                         <td><input inputmode="numeric" placeholder="—" aria-label="Bonus" value="17" /></td>
                         <td>
@@ -408,7 +378,7 @@
                             </svg>
                           </button>
                         </td>
-                      </tr>
+                      </tr> -->
                     </tbody>
                   </table>
                 </div>

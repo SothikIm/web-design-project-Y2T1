@@ -1,5 +1,5 @@
 import games from "./gamesData.js";
-import Game from './gameClass.js';
+import gc from './gameClass.js';
 
 const STORAGE_GAME_KEY = "games";
 
@@ -11,7 +11,7 @@ export function getGames(){
         gamesData = games;
         saveGames(gamesData);
     }
-    return gamesData.map(game => new Game(game));
+    return gamesData.map(game => new gc.Game(game));
 }
 
 export function saveGames(games){

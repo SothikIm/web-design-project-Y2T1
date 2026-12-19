@@ -1,5 +1,4 @@
-import Game from "./gameClass.js";
-import games from "./gamesData.js";
+import gc from "./gameClass.js";
 import gs from "./storage.js";
 
 const gameGrid = document.getElementById("gameGrid"); 
@@ -34,7 +33,7 @@ const addGameToGrid = (game) => {
             </div>
             <div>
                 <dt data-en="Packages" data-km="កញ្ចប់">Packages</dt>
-                <dd>${game.allPackages}</dd>
+                <dd>${game.allPackagesLength}</dd>
             </div>
             <div>
                 <dt data-en="Price range" data-km="ចន្លោះតម្លៃ">Price range</dt>
@@ -98,7 +97,7 @@ function validForm(){
 }
 
 function createGame({title, shortTitle, gameColor, currency, khmerTitle=null, gameLogo=null}) {
-    const game = new Game({
+    const game = new gc.Game({
         title: title,
         shortTitle: shortTitle,
         gameColor: gameColor,
