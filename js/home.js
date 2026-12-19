@@ -27,7 +27,7 @@ function lightenColor(hex, amount = 0.95) {
 games.forEach(game => {
     gamesContainer.innerHTML += `
         <a
-            href="pageLink.html?id=${game.id}"
+            href="game.html?id=${game.id}"
             class="game-card"
             style="--game: ${game.gameColor}"
         >
