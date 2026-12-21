@@ -28,19 +28,19 @@ const addGameToGrid = (game) => {
         </div>
         <dl class="admin-game-meta">
             <div>
-                <dt data-en="Currency" data-km="រូបិយប័ណ្ណ">Currency</dt>
-                <dd data-en="Diamonds" data-km="ពេជ្រ">${game.currency}</dd>
+                <dt data-i18n="currencyLabel">Currency</dt>
+                <dd data-i18n="diamonds">${game.currency}</dd>
             </div>
             <div>
-                <dt data-en="Packages" data-km="កញ្ចប់">Packages</dt>
+                <dt data-i18n="packagesLabel">Packages</dt>
                 <dd>${game.allPackagesLength}</dd>
             </div>
             <div>
-                <dt data-en="Price range" data-km="ចន្លោះតម្លៃ">Price range</dt>
+                <dt data-i18n="priceRange">Price range</dt>
                 <dd>$${game.minPrice}–$${game.maxPrice}</dd>
             </div>
             <div>
-                <dt data-en="Orders" data-km="ការបញ្ជាទិញ">Orders</dt>
+                <dt data-i18n="orders">Orders</dt>
                 <dd>10</dd>
             </div>
         </dl>
@@ -49,13 +49,13 @@ const addGameToGrid = (game) => {
             <span class="material-symbols-outlined" style="font-size: 1.2rem;">
             edit
             </span>
-            <span data-en="Edit" data-km="កែសម្រួល">Edit</span>
+            <span data-i18n="edit">Edit</span>
         </button>
         <button class="secondary-button packages-btn">
             <span class="material-symbols-outlined" style="font-size: 1.1rem;">
             sell
             </span>
-            <span data-en="Packages" data-km="កញ្ចប់">Packages</span>
+            <span data-i18n="packagesLabel">Packages</span>
         </button>
         </div>
     </article>

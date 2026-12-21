@@ -47,7 +47,7 @@ function buildCardHeader(){
     cardHeader.innerHTML = `
     <div>
         <h2>${game.title}</h2>
-        <p data-en="Prices in USD · amounts in Diamonds. Popular packages also appear in the &quot;Popular choices&quot; row." data-km="តម្លៃជា USD · ចំនួនជា ពេជ្រ។ កញ្ចប់ពេញនិយមក៏បង្ហាញក្នុងជួរ «ជម្រើសពេញនិយម» ផងដែរ។">
+        <p data-i18n="pricesDescription">
         Prices in USD · amounts in ${game.currency}. Popular packages also appear in the "Popular choices" row.
         </p>
     </div>
@@ -66,7 +66,7 @@ function buildCardHeader(){
         >
             <path d="M12 5v14M5 12h14"></path>
         </svg>
-        <span data-en="Add package" data-km="បន្ថែមកញ្ចប់">Add package</span>
+        <span data-i18n="addPackage">Add package</span>
         </button>
     </div>
     `;

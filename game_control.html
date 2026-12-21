@@ -36,7 +36,7 @@
                   >
                     <path d="M12 5v14M5 12h14"></path>
                   </svg>
-                  <span data-en="Add game" data-km="បន្ថែមហ្គេម">Add game</span>
+                  <span data-i18n="addGame">Add game</span>
                 </button>
               </div>
               <div class="admin-game-grid" id="gameGrid"></div>
@@ -66,12 +66,8 @@
             <path d="M6 6l12 12M18 6 6 18"></path>
           </svg>
         </button>
-        <h2 data-en="Add a game" data-km="បន្ថែមហ្គេម">Add a game</h2>
-        <p
-          class="modal-sub"
-          data-en="Add the game, then set up its packages and prices."
-          data-km="បន្ថែមហ្គេម រួចកំណត់កញ្ចប់ និងតម្លៃរបស់វា។"
-        >
+        <h2 data-i18n="addGameTitle">Add a game</h2>
+        <p class="modal-sub" data-i18n="addGameDescription">
           Add the game, then set up its packages and prices.
         </p>
         <form id="modalForm">
@@ -96,50 +92,45 @@
                   <circle cx="9" cy="10" r="2"></circle>
                   <path d="m3 17 5-5 4 4 3-3 6 6"></path>
                 </svg>
-                <span data-en="Upload logo" data-km="បញ្ចូលរូបសញ្ញា"
+                <span data-i18n="uploadLogo"
                   >Upload logo</span
                 ><input accept="image/*" type="file" id="inputImg"/></label
               ><small
                 class="muted block"
-                data-en="Square PNG, JPG or WebP, under 600 KB."
-                data-km="រូបភាពការ៉េ PNG, JPG ឬ WebP ក្រោម 600 KB។"
+                data-i18n="logoRequirements"
                 >Square PNG, JPG or WebP, under 600 KB.</small
               >
             </div>
           </div>
           <div class="form-grid">
             <label for="shortName"
-              ><span data-en="Short name" data-km="ឈ្មោះកាត់">Short name</span
+              ><span data-i18n="shortName">Short name</span
               ><input
                 placeholder="e.g. FF"
-                data-en-placeholder="e.g. FF"
-                data-km-placeholder="ឧ. FF"
+                data-i18n-placeholder="shortNamePlaceholder"
                 maxlength="8" id="shortName" required/></label
             ><label for="currency"
-              ><span data-en="In-game currency" data-km="រូបិយប័ណ្ណក្នុងហ្គេម"
+              ><span data-i18n="inGameCurrency"
                 >In-game currency</span
               ><input
                 placeholder="e.g. Diamonds"
-                data-en-placeholder="e.g. Diamonds"
-                data-km-placeholder="ឧ. Diamonds" id="currency" required/></label
+                data-i18n-placeholder="currencyPlaceholder" id="currency" required/></label
             ><label class="span-2" for="englishTitle"
-              ><span data-en="Title (English)" data-km="ចំណងជើង (អង់គ្លេស)"
+              ><span data-i18n="titleEnglish"
                 >Title (English)</span
               ><input
                 placeholder="e.g. Free Fire"
-                data-en-placeholder="e.g. Free Fire"
-                data-km-placeholder="ឧ. Free Fire" id="englishTitle" required/></label
+                data-i18n-placeholder="englishTitlePlaceholder" id="englishTitle" required/></label
             ><label class="span-2" for="khmerTitle"
-              ><span data-en="Title (Khmer)" data-km="ចំណងជើង (ខ្មែរ)"
+              ><span data-i18n="titleKhmer"
                 >Title (Khmer)</span
               ><input
                 placeholder="Shown when the store is in Khmer"
-                data-en-placeholder="Shown when the store is in Khmer"
-                data-km-placeholder="បង្ហាញនៅពេលហាងប្រើភាសាខ្មែរ" id="khmerTitle" /></label
+                data-i18n-placeholder="khmerTitlePlaceholder" id="khmerTitle" /></label
               >
             <div class="bottom">
               <label for="pickColor">
-                <span data-en="Accent color" data-km="ពណ៌សម្គាល់"
+                <span data-i18n="accentColor"
                   >Accent color
                 </span>
                 <div class="color-field">
@@ -149,8 +140,7 @@
               </label>
               <label class="check-row" for="checkServerId"
                 ><input type="checkbox" id="checkServerId"/><span
-                  data-en="Ask players for a Server ID"
-                  data-km="សួរអ្នកលេងរក Server ID"
+                  data-i18n="askServerId"
                   >Ask players for a Server ID</span
                 ></label
               >
@@ -161,16 +151,14 @@
             ><button
               type="button"
               class="secondary-button"
-              data-en="Cancel"
-              data-km="បោះបង់"
+              data-i18n="cancel"
               id="cancelBtn"
             >
               Cancel</button
             ><button
               type="submit"
               class="primary-button"
-              data-en="Add game"
-              data-km="បន្ថែមហ្គេម"
+              data-i18n="addGame"
               id="modalBtn"
             >
               Add game
