@@ -16,6 +16,7 @@
     <div class="admin">
       <aside class="admin-sidebar"></aside>
       <div class="admin-body">
+        <a href="./home.html" id="goBack">go back to home</a>
         
         <!-- top bar adimin -->
         <main class="admin-main">
@@ -41,356 +42,149 @@
                         <th></th>
                       </tr>
                     </thead>
-                    <tbody>
-                      <tr>
-                        <td class="input-img">
-                          <label for="img">
-                            <img src="./asset/mcgg_logo.png" alt="" width="50px">
-                            <input type="file" id="img" accept="images/*" hidden>
-                          </label>
-                        </td>
-                        <td><input inputmode="numeric" placeholder="0" aria-label="Amount" value="86" /></td>
-                        <td><input inputmode="numeric" placeholder="—" aria-label="Bonus" value="8" /></td>
-                        <td>
-                          <div class="price-input">
-                            <span>$</span
-                            ><input inputmode="decimal" placeholder="0.00" aria-label="Price" value="1.49" />
-                          </div>
-                        </td>
-                        <td>
-                          <select name="package-type" id="packageType" class="package-type">
-                            <option value="currency">Diamonds</option>
-                            <option value="passes">Weekly Diamond</option>
-                            <option value="passes">Weekly Elite Pack</option>
-                            <option value="passes">Twilight Pass</option>
-                          </select>
-                        </td>
-                        <td class="center"><input aria-label="Popular" type="checkbox" checked="" /></td>
-                        <td class="center">
-                          <button
-                            type="button"
-                            role="switch"
-                            aria-checked="true"
-                            aria-label="On sale"
-                            class="toggle on"
-                          >
-                            <i></i>
-                          </button>
-                        </td>
-                        <td>
-                          <button class="icon-button small" aria-label="Delete package">
-                            <svg
-                              width="15"
-                              height="15"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="1.8"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path>
-                            </svg>
-                          </button>
-                        </td>
-                      </tr>
-                      <!-- <tr class="">
-                        <td><input inputmode="numeric" placeholder="0" aria-label="Amount" value="172" /></td>
-                        <td><input inputmode="numeric" placeholder="—" aria-label="Bonus" value="17" /></td>
-                        <td>
-                          <div class="price-input">
-                            <span>$</span
-                            ><input inputmode="decimal" placeholder="0.00" aria-label="Price" value="2.85" />
-                          </div>
-                        </td>
-                        <td class="muted">66</td>
-                        <td class="center"><input aria-label="Popular" type="checkbox" checked="" /></td>
-                        <td class="center">
-                          <button
-                            type="button"
-                            role="switch"
-                            aria-checked="true"
-                            aria-label="On sale"
-                            class="toggle on"
-                          >
-                            <i></i>
-                          </button>
-                        </td>
-                        <td>
-                          <button class="icon-button small" aria-label="Delete package">
-                            <svg
-                              width="15"
-                              height="15"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="1.8"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path>
-                            </svg>
-                          </button>
-                        </td>
-                      </tr>
-                      <tr class="">
-                        <td><input inputmode="numeric" placeholder="0" aria-label="Amount" value="257" /></td>
-                        <td><input inputmode="numeric" placeholder="—" aria-label="Bonus" value="26" /></td>
-                        <td>
-                          <div class="price-input">
-                            <span>$</span
-                            ><input inputmode="decimal" placeholder="0.00" aria-label="Price" value="4.19" />
-                          </div>
-                        </td>
-                        <td class="muted">68</td>
-                        <td class="center"><input aria-label="Popular" type="checkbox" checked="" /></td>
-                        <td class="center">
-                          <button
-                            type="button"
-                            role="switch"
-                            aria-checked="true"
-                            aria-label="On sale"
-                            class="toggle on"
-                          >
-                            <i></i>
-                          </button>
-                        </td>
-                        <td>
-                          <button class="icon-button small" aria-label="Delete package">
-                            <svg
-                              width="15"
-                              height="15"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="1.8"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path>
-                            </svg>
-                          </button>
-                        </td>
-                      </tr>
-                      <tr class="">
-                        <td><input inputmode="numeric" placeholder="0" aria-label="Amount" value="344" /></td>
-                        <td><input inputmode="numeric" placeholder="—" aria-label="Bonus" value="34" /></td>
-                        <td>
-                          <div class="price-input">
-                            <span>$</span
-                            ><input inputmode="decimal" placeholder="0.00" aria-label="Price" value="5.55" />
-                          </div>
-                        </td>
-                        <td class="muted">68</td>
-                        <td class="center"><input aria-label="Popular" type="checkbox" /></td>
-                        <td class="center">
-                          <button
-                            type="button"
-                            role="switch"
-                            aria-checked="true"
-                            aria-label="On sale"
-                            class="toggle on"
-                          >
-                            <i></i>
-                          </button>
-                        </td>
-                        <td>
-                          <button class="icon-button small" aria-label="Delete package">
-                            <svg
-                              width="15"
-                              height="15"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="1.8"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path>
-                            </svg>
-                          </button>
-                        </td>
-                      </tr>
-                      <tr class="">
-                        <td><input inputmode="numeric" placeholder="0" aria-label="Amount" value="514" /></td>
-                        <td><input inputmode="numeric" placeholder="—" aria-label="Bonus" value="51" /></td>
-                        <td>
-                          <div class="price-input">
-                            <span>$</span
-                            ><input inputmode="decimal" placeholder="0.00" aria-label="Price" value="8.15" />
-                          </div>
-                        </td>
-                        <td class="muted">69</td>
-                        <td class="center"><input aria-label="Popular" type="checkbox" /></td>
-                        <td class="center">
-                          <button
-                            type="button"
-                            role="switch"
-                            aria-checked="true"
-                            aria-label="On sale"
-                            class="toggle on"
-                          >
-                            <i></i>
-                          </button>
-                        </td>
-                        <td>
-                          <button class="icon-button small" aria-label="Delete package">
-                            <svg
-                              width="15"
-                              height="15"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="1.8"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path>
-                            </svg>
-                          </button>
-                        </td>
-                      </tr>
-                      <tr class="">
-                        <td><input inputmode="numeric" placeholder="0" aria-label="Amount" value="706" /></td>
-                        <td><input inputmode="numeric" placeholder="—" aria-label="Bonus" value="70" /></td>
-                        <td>
-                          <div class="price-input">
-                            <span>$</span
-                            ><input inputmode="decimal" placeholder="0.00" aria-label="Price" value="10.99" />
-                          </div>
-                        </td>
-                        <td class="muted">71</td>
-                        <td class="center"><input aria-label="Popular" type="checkbox" /></td>
-                        <td class="center">
-                          <button
-                            type="button"
-                            role="switch"
-                            aria-checked="true"
-                            aria-label="On sale"
-                            class="toggle on"
-                          >
-                            <i></i>
-                          </button>
-                        </td>
-                        <td>
-                          <button class="icon-button small" aria-label="Delete package">
-                            <svg
-                              width="15"
-                              height="15"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="1.8"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path>
-                            </svg>
-                          </button>
-                        </td>
-                      </tr>
-                      <tr class="">
-                        <td>
-                          <input inputmode="numeric" placeholder="0" aria-label="Amount" value="1050" />
-                        </td>
-                        <td><input inputmode="numeric" placeholder="—" aria-label="Bonus" value="105" /></td>
-                        <td>
-                          <div class="price-input">
-                            <span>$</span
-                            ><input inputmode="decimal" placeholder="0.00" aria-label="Price" value="16.29" />
-                          </div>
-                        </td>
-                        <td class="muted">71</td>
-                        <td class="center"><input aria-label="Popular" type="checkbox" /></td>
-                        <td class="center">
-                          <button
-                            type="button"
-                            role="switch"
-                            aria-checked="true"
-                            aria-label="On sale"
-                            class="toggle on"
-                          >
-                            <i></i>
-                          </button>
-                        </td>
-                        <td>
-                          <button class="icon-button small" aria-label="Delete package">
-                            <svg
-                              width="15"
-                              height="15"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="1.8"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path>
-                            </svg>
-                          </button>
-                        </td>
-                      </tr>
-                      <tr class="">
-                        <td>
-                          <input inputmode="numeric" placeholder="0" aria-label="Amount" value="2195" />
-                        </td>
-                        <td><input inputmode="numeric" placeholder="—" aria-label="Bonus" value="219" /></td>
-                        <td>
-                          <div class="price-input">
-                            <span>$</span
-                            ><input inputmode="decimal" placeholder="0.00" aria-label="Price" value="33.50" />
-                          </div>
-                        </td>
-                        <td class="muted">72</td>
-                        <td class="center"><input aria-label="Popular" type="checkbox" /></td>
-                        <td class="center">
-                          <button
-                            type="button"
-                            role="switch"
-                            aria-checked="true"
-                            aria-label="On sale"
-                            class="toggle on"
-                          >
-                            <i></i>
-                          </button>
-                        </td>
-                        <td>
-                          <button class="icon-button small" aria-label="Delete package">
-                            <svg
-                              width="15"
-                              height="15"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="1.8"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path>
-                            </svg>
-                          </button>
-                        </td>
-                      </tr> -->
-                    </tbody>
+                    <tbody></tbody>
                   </table>
                 </div>
                 <div class="save-bar">
                   <span data-en="All changes saved" data-km="ការផ្លាស់ប្តូរទាំងអស់ត្រូវបានរក្សាទុក">All changes saved</span><span class="spacer"></span
-                  ><button class="secondary-button" disabled="" data-en="Discard" data-km="បោះបង់">Discard</button
-                  ><button class="primary-button" disabled="" data-en="Save prices" data-km="រក្សាទុកតម្លៃ">Save prices</button>
+                  ><button id="discardBtn" class="secondary-button" disabled="" data-en="Discard" data-km="បោះបង់">Discard</button
+                  ><button id="saveChangeBtn" class="primary-button" disabled="" data-en="Save prices" data-km="រក្សាទុកតម្លៃ">Save change</button>
                 </div>
               </section>
             </div>
           </section>
         </main>
+        <!-- Confirmation modal -->
+        <dialog id="confirmModal" class="admin-modal confirm-modal">
+            <div class="modal-content">
+                <button class="modal-close" type="button" data-close="confirmModal">
+                    &times;
+                </button>
+
+                <div class="confirm-icon">
+                    <span>!</span>
+                </div>
+
+                <h2>Unsaved changes</h2>
+                <p>
+                    You have unsaved changes. If you leave this page,
+                    your changes will be lost.
+                </p>
+
+                <div class="modal-actions">
+                    <button type="button" class="secondary-button"
+                        id="stayBtn">
+                        Stay
+                    </button>
+                    <button type="button" class="primary-button"
+                        id="leaveBtn">
+                        Leave page
+                    </button>
+                </div>
+            </div>
+        </dialog>
+
+
+        <!-- Add package modal -->
+        <dialog id="addPackageModal" class="admin-modal">
+            <form id="addPackageForm" class="modal-content">
+                <button class="modal-close" type="button"
+                    data-close="addPackageModal">
+                    &times;
+                </button>
+
+                <div class="modal-heading">
+                    <h2>Add new package</h2>
+                    <p>Enter the information for your new package.</p>
+                </div>
+
+                <div class="form-section">
+                    <h3>Package information</h3>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                          <label for="newPackageType">Package Type</label>
+
+                          <select id="newPackageType" required>
+                          </select>
+
+                          <input
+                              type="text"
+                              id="customPackageType"
+                              placeholder="Enter new package type"
+                              hidden
+                          />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="newPackageAmount">Amount</label>
+                            <input type="number" id="newPackageAmount"
+                                placeholder="100" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="newPackageBonus">Bonus</label>
+                            <input type="number" id="newPackageBonus"
+                                placeholder="0" min="0">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="newPackagePrice">Price (USD)</label>
+                            <div class="price-input">
+                                <span>$</span>
+                                <input type="number" id="newPackagePrice"
+                                    placeholder="0.00" min="0"
+                                    step="0.01" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Package image</h3>
+
+                    <label class="upload-area" for="newPackageImg">
+                        <img id="packagePreview" alt="Package preview"
+                            hidden>
+                        <div id="uploadPlaceholder">
+                            <span>+</span>
+                            <strong>Upload package image</strong>
+                            <small>PNG, JPG or WEBP</small>
+                        </div>
+                    </label>
+
+                    <input type="file" id="newPackageImg"
+                        accept="image/*" hidden>
+                </div>
+
+                <div class="form-section">
+                    <h3>Package settings</h3>
+
+                    <label class="form-checkbox">
+                        <input type="checkbox" id="newPackagePopular">
+                        <span>Mark as popular package</span>
+                    </label>
+
+                    <label class="form-checkbox">
+                        <input type="checkbox" id="newPackageOnSale"
+                            checked>
+                        <span>Available for sale</span>
+                    </label>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="secondary-button"
+                        data-close="addPackageModal">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-button">
+                        Add package
+                    </button>
+                </div>
+            </form>
+        </dialog>
       </div>
     </div>
     <script type="module" src="./js/packages.js"></script>

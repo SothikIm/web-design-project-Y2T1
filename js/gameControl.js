@@ -183,7 +183,6 @@ modalForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     validForm();
     let gameLogo = editGame?.gameLogo || null;
-    console.log(inputImg.files[0]);
     if(inputImg.files.length > 0){
         gameLogo = await getImgBase64(inputImg.files[0]);
     }

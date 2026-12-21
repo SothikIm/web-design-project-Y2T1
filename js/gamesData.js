@@ -12,27 +12,35 @@ const games = [
       currency: {
         86: new gc.Packages({
           code: "86",
-          price: 1.30,
+          amount: 86,
+          price: 1.49,
           packagesType: "currency",
           img: "./asset/mcgg_logo.png",
           onSale: true,
+          bonus: 8,
+          popular: true,
         }),
         172: new gc.Packages({
           code: "172",
+          amount: 172,
           price: 3.00,
           packagesType: "currency",
           img: "./asset/mcgg_logo.png",
           onSale: true,
+          popular: true,
         }),
         257: new gc.Packages({
           code: "257",
+          amount: 257,
           price: 4.40,
           packagesType: "currency",
           img: "./asset/mcgg_logo.png",
           onSale: true,
+          popular: true,
         }),
         344: new gc.Packages({
           code: "344",
+          amount: 344,
           price: 5.90,
           packagesType: "currency",
           img: "./asset/mcgg_logo.png",
@@ -40,6 +48,7 @@ const games = [
         }),
         429: new gc.Packages({
           code: "429",
+          amount: 429,
           price: 7.30,
           packagesType: "currency",
           img: "./asset/mcgg_logo.png",
@@ -47,6 +56,7 @@ const games = [
         }),
         514: new gc.Packages({
           code: "514",
+          amount: 514,
           price: 8.70,
           packagesType: "currency",
           img: "./asset/mcgg_logo.png",
@@ -54,6 +64,7 @@ const games = [
         }),
         706: new gc.Packages({
           code: "706",
+          amount: 706,
           price: 11.80,
           packagesType: "currency",
           img: "./asset/mcgg_logo.png",
@@ -61,6 +72,7 @@ const games = [
         }),
         1412: new gc.Packages({
           code: "1412",
+          amount: 1412,
           price: 23.50,
           packagesType: "currency",
           img: "./asset/mcgg_logo.png",
@@ -71,21 +83,21 @@ const games = [
         code: "Weekly Diamond",
         price: 1.55,
         packagesType: "passes",
-        img: "./asset/mlbb_logo.png",
+        img: "./asset/mlbb_logo.jpg",
         onSale: true,
       }),
       "Weekly Elite Pack": new gc.Packages({
         code: "Weekly Elite Pack",
         price: 0.85,
         packagesType: "passes",
-        img: "./asset/mlbb_logo.png",
+        img: "./asset/mlbb_logo.jpg",
         onSale: true,
       }),
       "Twilight Pass": new gc.Packages({
         code: "Twilight Pass",
         price: 7.85,
         packagesType: "passes",
-        img: "./asset/mlbb_logo.png",
+        img: "./asset/mlbb_logo.jpg",
         onSale: true,
       }),
     },
@@ -102,6 +114,7 @@ const games = [
       currency: {
         44: new gc.Packages({
           code: "44",
+          amount: 44,
           price: 0.55,
           packagesType: "currency",
           img: "./asset/mcgg_logo.png",
@@ -109,6 +122,7 @@ const games = [
         }),
         223: new gc.Packages({
           code: "223",
+          amount: 223,
           price: 3.26,
           packagesType: "currency",
           img: "./asset/mcgg_logo.png",
@@ -116,6 +130,7 @@ const games = [
         }),
         336: new gc.Packages({
           code: "336",
+          amount: 336,
           price: 4.88,
           packagesType: "currency",
           img: "./asset/mcgg_logo.png",
@@ -123,6 +138,7 @@ const games = [
         }),
         570: new gc.Packages({
           code: "570",
+          amount: 570,
           price: 8.14,
           packagesType: "currency",
           img: "./asset/mcgg_logo.png",
@@ -130,6 +146,7 @@ const games = [
         }),
         1163: new gc.Packages({
           code: "1163",
+          amount: 1163,
           price: 16.30,
           packagesType: "currency",
           img: "./asset/mcgg_logo.png",
@@ -137,6 +154,7 @@ const games = [
         }),
         2398: new gc.Packages({
           code: "2398",
+          amount: 2398,
           price: 32.60,
           packagesType: "currency",
           img: "./asset/mcgg_logo.png",
@@ -144,6 +162,7 @@ const games = [
         }),
         6042: new gc.Packages({
           code: "6042",
+          amount: 6042,
           price: 81.49,
           packagesType: "currency",
           img: "./asset/mcgg_logo.png",
@@ -154,7 +173,7 @@ const games = [
         code: "Weekly Pass",
         price: 1.69,
         packagesType: "passes",
-        img: "./asset/mlbb_logo.png",
+        img: "./asset/mlbb_logo.jpg",
         onSale: true,
       }),
     },
@@ -171,6 +190,7 @@ const games = [
       currency: {
         60: new gc.Packages({
           code: "60",
+          amount: 60,
           price: 0.99,
           packagesType: "currency",
           img: "./asset/mcgg_logo.png",
@@ -178,6 +198,7 @@ const games = [
         }),
         325: new gc.Packages({
           code: "325",
+          amount: 325,
           price: 4.99,
           packagesType: "currency",
           img: "./asset/mcgg_logo.png",
@@ -186,12 +207,14 @@ const games = [
         660: new gc.Packages({
           code: "660",
           price: 9.99,
+          amount: 660,
           packagesType: "currency",
           img: "./asset/mcgg_logo.png",
           onSale: true,
         }),
         1800: new gc.Packages({
           code: "1800",
+          amount: 1800,
           price: 24.99,
           packagesType: "currency",
           img: "./asset/mcgg_logo.png",
@@ -199,6 +222,7 @@ const games = [
         }),
         3850: new gc.Packages({
           code: "3850",
+          amount: 3850,
           price: 49.99,
           packagesType: "currency",
           img: "./asset/mcgg_logo.png",
@@ -206,6 +230,7 @@ const games = [
         }),
         8100: new gc.Packages({
           code: "8100",
+          amount: 8100,
           price: 99.99,
           packagesType: "currency",
           img: "./asset/mcgg_logo.png",
@@ -216,14 +241,14 @@ const games = [
         code: "Prime",
         price: 0.99,
         packagesType: "passes",
-        img: "./asset/mlbb_logo.png",
+        img: "./asset/mlbb_logo.jpg",
         onSale: true,
       }),
       "Prime Plus": new gc.Packages({
         code: "Prime Plus",
         price: 0.99,
         packagesType: "passes",
-        img: "./asset/mlbb_logo.png",
+        img: "./asset/mlbb_logo.jpg",
         onSale: true,
       }),
     },
