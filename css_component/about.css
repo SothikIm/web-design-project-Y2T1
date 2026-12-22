@@ -34,22 +34,22 @@ button {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 30;
+  /* z-index: 30; */
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  /* padding: 20px; */
   background: rgba(16, 17, 22, 0.55);
 }
 
 /* Hidden until the page script shows it */
-/* .modal-backdrop[hidden] {
-  display: none;
-} */
+  .modal-backdrop[hidden] {
+    display: none;
+  }
 
-.modal-backdrop:not([hidden]) {
-  display: flex;
-}
+  .modal-backdrop:not([hidden]) {
+    display: flex;
+  }
 
 /* The white card */
 .modal-card {
@@ -97,7 +97,7 @@ button {
   display: grid;
   width: 34px;
   height: 34px;
-  place-items: center;
+  align-items: center;
   border-radius: 10px;
   background: var(--surface-soft);
   color: var(--muted);

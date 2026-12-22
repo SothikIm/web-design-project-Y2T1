@@ -17,7 +17,7 @@
   </head>
   <body>
     <!-- Log In Modal -->
-    <div class="modal-backdrop hid" id="loginModal" >
+    <div class="modal-backdrop" id="loginModal" hidden>
       <div class="modal-card" role="dialog">
         <button class="modal-close-icon" id="closeLoginIcon" type="button">
           ✕
@@ -29,7 +29,7 @@
           Log in to view your orders. You can also continue without an account.
         </p>
 
-        <form class="login-modal-form hidden" id="loginFor">
+        <form class="login-modal-form " id="loginFor">
           <label class="modal-field">
             <span data-i18n="អាសយដ្ឋានអ៊ីមែល">Email address</span>
             <input
@@ -57,7 +57,10 @@
                 >
                   visibility_off
                 </span>
-                <span class="material-symbols-outlined" id="visibilityOn">
+                <span 
+                class="material-symbols-outlined" 
+                id="visibilityOn"
+                >
                   visibility
                 </span>
               </button>
@@ -77,14 +80,15 @@
             Continue as guest
           </button>
         </form>
+        
       </div>
     </div>
-    <script>
+    <!-- <script>
   // Starts the header code, which the login form needs after a successful login
   window.initializeHeader();
   // Starts the login modal code: X button, eye button, guest button and the form
   window.initializeLogin();
 </script>
-    <script src="../sharedcomponent/javascript/login.js"></script>
+    <script src="../sharedcomponent/javascript/login.js"></script> -->
   </body>
 </html>

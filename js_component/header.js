@@ -2,6 +2,8 @@
 // Header code from page-ui.js: language button, dark mode button,
 // logged-in profile menu and logout.
 (function () {
+  // ===== Translations =====
+
   // NEW: the header words go into one shared dictionary
   window.componentTranslations = window.componentTranslations || {
     en: {},
@@ -22,6 +24,8 @@
     const savedLanguage = localStorage.getItem("lang");
     let currentLanguage = savedLanguage === "km" ? "km" : "en";
 
+    // ===== Change the language of the page =====
+
     function setLanguage(language) {
       currentLanguage = language;
       localStorage.setItem("lang", language);
@@ -40,10 +44,13 @@
         ...window.componentTranslations[language],
         ...pageTranslations,
       };
+
+      // Text with data-en and data-km
       document.querySelectorAll("[data-en][data-km]").forEach((element) => {
         element.textContent = element.dataset[language];
       });
 
+      // Text with data-i18n
         document.querySelectorAll("[data-i18n]").forEach((element) => {
         const translatedText = dictionary[element.dataset.i18n];
         if (translatedText !== undefined) {
@@ -64,12 +71,14 @@
         }
       });
 
+      // Placeholders with data-en-placeholder and data-km-placeholder
       document
         .querySelectorAll("[data-en-placeholder][data-km-placeholder]")
         .forEach((input) => {
           input.placeholder = input.dataset[`${language}Placeholder`];
         });
 
+      // Placeholders with data-i18n-placeholder
       document.querySelectorAll("[data-i18n-placeholder]").forEach((input) => {
         const translatedPlaceholder = dictionary[input.dataset.i18nPlaceholder];
         if (translatedPlaceholder !== undefined) {
@@ -78,12 +87,16 @@
       });
     }
 
+    // ===== Language button =====
+
     if (languageButton) {
       setLanguage(currentLanguage);
       languageButton.addEventListener("click", () => {
         setLanguage(currentLanguage === "en" ? "km" : "en");
       });
     }
+
+    // ===== Dark mode button =====
 
     if (themeButton) {
       if (localStorage.getItem("theme") === "dark") {
@@ -99,6 +112,8 @@
       });
     }
 
+    // ===== Helper functions =====
+
     function setElementText(id, text) {
       const element = document.getElementById(id);
       if (element) element.textContent = text;
@@ -110,6 +125,8 @@
       if (signedInOrders) signedInOrders.hidden = !isLoggedIn;
       if (signedOutOrders) signedOutOrders.hidden = isLoggedIn;
     }
+
+    // ===== What the header shows when logged in =====
 
     function updateUIForLoggedInUser(user) {
       const loginButton = document.getElementById("loginBtn");
@@ -130,6 +147,8 @@
       updateOrdersVisibility(true);
     }
 
+    // ===== What the header shows when logged out =====
+
     function updateUIForLoggedOutUser() {
       const loginButton = document.getElementById("loginBtn");
       const profileMenu = document.getElementById("profileMenu");
@@ -147,6 +166,8 @@
       profileTrigger?.setAttribute("aria-expanded", "false");
       updateOrdersVisibility(false);
     }
+
+    // ===== Check for a saved user =====
 
     function restoreLoggedInUser() {
       const storedUser = localStorage.getItem("loggedInUser");
@@ -176,16 +197,21 @@
     // NEW: login.js needs this function after the login form is submitted
     window.updateUIForLoggedInUser = updateUIForLoggedInUser;
 
+    // ===== Profile dropdown menu =====
+
     const profileMenu = document.getElementById("profileMenu");
     const dropdownList = document.getElementById("dropdownList");
     if (profileMenu && dropdownList) {
       const profileTrigger = profileMenu.querySelector(".profile-trigger");
+
+      // Open or close when the profile button is clicked
       profileTrigger?.addEventListener("click", (event) => {
         event.stopPropagation();
         const isOpen = dropdownList.classList.toggle("show");
         profileTrigger.setAttribute("aria-expanded", String(isOpen));
       });
 
+      // Close when clicking outside the menu
       document.addEventListener("click", (event) => {
         if (!profileMenu.contains(event.target)) {
           dropdownList.classList.remove("show");
@@ -193,6 +219,7 @@
         }
       });
 
+      // Close when pressing Escape
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {
           dropdownList.classList.remove("show");
@@ -202,6 +229,8 @@
     }
 
     restoreLoggedInUser();
+
+    // ===== Logout button =====
 
     document
       .getElementById("logoutButton")
@@ -214,8 +243,6 @@
 
   window.initializeHeader = initializeHeader;
 })();
-
-
 
 
 

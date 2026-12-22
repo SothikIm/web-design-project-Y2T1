@@ -1,24 +1,28 @@
 // login.js
 // Login modal code from page-ui.js.
 (function () {
+  // ===== Translations =====
+
   // NEW: the login modal words go into one shared dictionary
   window.componentTranslations = window.componentTranslations || {
     en: {},
     km: {},
   };
+
+  // English words
   Object.assign(window.componentTranslations.en, {
     loginTitle: "Welcome back",
-    loginDesc:
-      "Log in to view your orders. You can also continue without an account.",
+    loginDesc:"Log in to view your orders. You can also continue without an account.",
     emailLabel: "Email address",
     emailPlaceholder: "name@example.com",
     passwordLabel: "Password",
     continueGuest: "Continue as guest",
   });
+
+  // Khmer words
   Object.assign(window.componentTranslations.km, {
     loginTitle: "សូមស្វាគមន៍ការត្រឡប់មកវិញ",
-    loginDesc:
-      "ចូលគណនីដើម្បីមើលការបញ្ជាទិញរបស់អ្នក។ អ្នកក៏អាចបន្តដោយមិនបាច់មានគណនីបានដែរ។",
+    loginDesc:"ចូលគណនីដើម្បីមើលការបញ្ជាទិញរបស់អ្នក។ អ្នកក៏អាចបន្តដោយមិនបាច់មានគណនីបានដែរ។",
     emailLabel: "អាសយដ្ឋានអ៊ីមែល",
     emailPlaceholder: "name@example.com",
     passwordLabel: "ពាក្យសម្ងាត់",
@@ -29,6 +33,8 @@
     const loginModal =
       document.getElementById("loginModal") ||
       document.getElementById("loginPopup");
+
+    // ===== Open and close =====
 
     function openModal(modal) {
       if (!modal) return;
@@ -43,6 +49,8 @@
       modal.hidden = true;
       modal.classList.remove("show");
     }
+
+    // ===== Submit the login form =====
 
     function handleLoginSubmit(event) {
       event.preventDefault();
@@ -62,6 +70,8 @@
       .getElementById("loginForm")
       ?.addEventListener("submit", handleLoginSubmit);
 
+    // ===== Buttons that open the modal =====
+
     const loginButton =
       document.getElementById("loginBtn") ||
       document.querySelector(".login-button");
@@ -75,16 +85,23 @@
         openModal(loginModal);
       });
 
+    // ===== Ways to close the modal =====
+
+    // Close icon and close button
     ["closeLoginIcon", "closeButton"].forEach((id) => {
       document
         .getElementById(id)
         ?.addEventListener("click", () => closeModal(loginModal));
     });
+
+    // Continue as guest
     ["continueGuestBtn", "guestButton"].forEach((id) => {
       document
         .getElementById(id)
         ?.addEventListener("click", () => closeModal(loginModal));
     });
+
+    // A click outside the box
     loginModal?.addEventListener("click", (event) => {
       if (event.target === loginModal) closeModal(loginModal);
     });
@@ -96,6 +113,8 @@
         closeModal(loginModal);
       }
     });
+
+    // ===== Show or hide the password =====
 
     const passwordInput = document.getElementById("loginPassword");
     const passwordToggle = document.getElementById("togglePassword");
