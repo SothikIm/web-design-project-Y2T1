@@ -230,7 +230,6 @@ gameGrid.addEventListener("click", e => {
     if(!e.target.closest(".edit-btn")) return;
     const card = e.target.closest(".card");
     const game = gs.getGames().filter(game => game.id === Number(card.dataset.id))[0];
-    console.log(game);
     openModal(game);
 })
 
