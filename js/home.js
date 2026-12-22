@@ -25,6 +25,7 @@ function lightenColor(hex, amount = 0.95) {
 }
 
 games.forEach(game => {
+    if(!game.action) return;
     gamesContainer.innerHTML += `
         <a
             href="pageLink.html?id=${game.id}"
