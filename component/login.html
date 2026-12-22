@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="../css_component/login.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+  </head>
+  <body>
+    <!-- Log In Modal -->
+    <div class="modal-backdrop" id="loginModal" hidden>
+      <div class="modal-card" role="dialog">
+        <button class="modal-close-icon" id="closeLoginIcon" type="button">
+          ✕
+        </button>
+
+        <h2 id="loginModalTitle" data-i18n="សូមស្វាគមន៍ការត្រឡប់មកវិញ">Welcome back</h2>
+
+        <p data-i18n="ចូលគណនីដើម្បីមើលការបញ្ជាទិញរបស់អ្នក។ អ្នកក៏អាចបន្តដោយមិនចាំបាច់មានគណនីបានដែរ។">
+          Log in to view your orders. You can also continue without an account.
+        </p>
+
+        <form class="login-modal-form " id="loginFor">
+          <label class="modal-field">
+            <span data-i18n="អាសយដ្ឋានអ៊ីមែល">Email address</span>
+            <input
+              type="email"
+              id="loginEmail"
+              placeholder="name@example.com"
+              required
+            />
+          </label>
+
+          <label class="modal-field">
+            <span data-i18n="ពាក្យសម្ងាត់">Password</span>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="loginPassword"
+                placeholder="••••••••"
+                required
+              />
+              <button id="togglePassword" class="toggle-password">
+                <span
+                  class="material-symbols-outlined"
+                  id="visibilityOff"
+                  hidden
+                >
+                  visibility_off
+                </span>
+                <span 
+                class="material-symbols-outlined" 
+                id="visibilityOn"
+                >
+                  visibility
+                </span>
+              </button>
+            </div>
+          </label>
+
+          <button class="modal-close-btn" type="submit" data-i18n="ចូលគណនី">
+            Log in
+          </button>
+
+          <button
+            class="guest-link-btn"
+            id="continueGuestBtn"
+            type="button"
+            data-i18n="បន្តជាភ្ញៀវ"
+          >
+            Continue as guest
+          </button>
+        </form>
+        
+      </div>
+    </div>
+    <!-- <script>
+  // Starts the header code, which the login form needs after a successful login
+  window.initializeHeader();
+  // Starts the login modal code: X button, eye button, guest button and the form
+  window.initializeLogin();
+</script>
+    <script src="../sharedcomponent/javascript/login.js"></script> -->
+  </body>
+</html>
