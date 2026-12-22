@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Users - Admin - topupStore</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="./css/users.css" /> 
+  </head>
+  <body>
+        <main class="admin-main">
+          <h1 class="admin-page-title">Users</h1>
+          <!-- ===== USERS — Role is a read-only badge (.role-badge.role-customer / .role-admin). 'Change role' opens #modal-role; 'Add user' opens #modal-user. ===== -->
+          <section class="admin-section" data-section="users">
+            <div class="admin-stack">
+              <div class="toolbar">
+                <label class="search-field"
+                  ><svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-4-4"></path></svg
+                  ><input placeholder="Search name or email…" /></label
+                ><select aria-label="Role">
+                  <option value="all" selected="">All roles</option>
+                  <option value="customer">Customers</option>
+                  <option value="admin">Admins</option></select
+                ><span class="result-count">5 users</span><span class="spacer"></span
+                ><button class="primary-button">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 5v14M5 12h14"></path>
+                  </svg>
+                  Add user
+                </button>
+              </div>
+              <section class="card flush">
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>User</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th class="num">Orders</th>
+                        <th class="num">Spent</th>
+                        <th>Joined</th>
+                        <th aria-label="Actions"></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="">
+                        <td>
+                          <span class="cell-user"
+                            ><span class="avatar">V</span
+                            ><span>Vannak Kim <small>vannak@example.com</small></span></span
+                          >
+                        </td>
+                        <td>
+                          <span class="role-badge role-customer"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <circle cx="12" cy="8" r="4"></circle>
+                              <path d="M4 21a8 8 0 0 1 16 0"></path></svg
+                            >Customer</span
+                          >
+                        </td>
+                        <td>
+                          <span class="pill active"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="m5 12 4 4L19 6"></path></svg
+                            >Active</span
+                          >
+                        </td>
+                        <td class="num">3</td>
+                        <td class="num">$7.50</td>
+                        <td>18 Nov 2026</td>
+                        <td>
+                          <div class="row-actions">
+                            <button class="text-button">Orders</button
+                            ><button class="text-button">Change role</button
+                            ><button class="text-button">Suspend</button
+                            ><button class="icon-button small" aria-label="Delete Vannak Kim">
+                              <svg
+                                width="15"
+                                height="15"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                              >
+                                <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path>
+                              </svg>
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <tr class="">
+                        <td>
+                          <span class="cell-user"
+                            ><span class="avatar">L</span
+                            ><span>Lisinh <small>Lisinh@example.com</small></span></span
+                          >
+                        </td>
+                        <td>
+                          <span class="role-badge role-customer"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <circle cx="12" cy="8" r="4"></circle>
+                              <path d="M4 21a8 8 0 0 1 16 0"></path></svg
+                            >Customer</span
+                          >
+                        </td>
+                        <td>
+                          <span class="pill active"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="m5 12 4 4L19 6"></path></svg
+                            >Active</span
+                          >
+                        </td>
+                        <td class="num">5</td>
+                        <td class="num">$15.50</td>
+                        <td>18 Nov 2026</td>
+                        <td>
+                          <div class="row-actions">
+                            <button class="text-button">Orders</button
+                            ><button class="text-button">Change role</button
+                            ><button class="text-button">Suspend</button
+                            ><button class="icon-button small" aria-label="Delete Vannak Kim">
+                              <svg
+                                width="15"
+                                height="15"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                              >
+                                <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path>
+                              </svg>
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </section>
+        </main>
+  </body>
+</html>
