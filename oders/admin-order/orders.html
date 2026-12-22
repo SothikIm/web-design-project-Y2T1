@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-en="Orders - Admin - topupStore" data-km="ការបញ្ជាទិញ - អ្នកគ្រប់គ្រង - topupStore">Orders - Admin - topupStore</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="./css/orders.css" /> 
+  </head>
+  <body>
+      <div class="admin-body">
+        
+        <main class="admin-main">
+          <h1 class="admin-page-title" data-en="Orders" data-km="ការបញ្ជាទិញ">Orders</h1>
+          <!-- ===== ORDERS — Search + status/game filters. Clicking a row opens #modal-order. ===== -->
+          <section class="admin-section" data-section="orders">
+            <div class="admin-stack">
+              <div class="toolbar">
+                <label class="search-field"
+                  ><svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-4-4"></path>
+                  </svg>
+                    <input placeholder="Search order #, player ID, customer…" data-en-placeholder="Search order #, player ID, customer…" data-km-placeholder="ស្វែងរកលេខបញ្ជាទិញ, ID អ្នកលេង, អតិថិជន…" /></label
+                ><select aria-label="Status">
+                  <option value="all" selected="" data-en="All statuses" data-km="គ្រប់ស្ថានភាព">All statuses</option>
+                  <option value="pending" data-en="Pending (4)" data-km="កំពុងរង់ចាំ (៤)">Pending</option>
+                  <option value="completed" data-en="Completed (14)" data-km="បានបញ្ចប់ (១៤)">Completed</option></select
+                ><select aria-label="Game">
+                  <option value="all" selected="" data-en="All games" data-km="គ្រប់ហ្គេម">All games</option>
+                  <option value="mlbb">MLBB</option>
+                  <option value="mcgg">MCGG</option>
+                  <option value="pubg">PUBG</option></select
+                ><span class="result-count">2 <span data-en="orders" data-km="ការបញ្ជាទិញ">orders</span></span>
+              </div>
+              <section class="card flush">
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th data-en="Order" data-km="ការបញ្ជាទិញ">Order</th>
+                        <th data-en="Customer" data-km="អតិថិជន">Customer</th>
+                        <th data-en="Game" data-km="ហ្គេម">Game</th>
+                        <th data-en="Package" data-km="កញ្ចប់">Package</th>
+                        <th data-en="Player ID" data-km="លេខសម្គាល់អ្នកលេង">Player ID</th>
+                        <th data-en="Payment" data-km="ការទូទាត់">Payment</th>
+                        <th class="num" data-en="Total" data-km="សរុប">Total</th>
+                        <th data-en="Status" data-km="ស្ថានភាព">Status</th>
+                        <th aria-label="Actions"></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="clickable">
+                        <td><strong>#TS690597</strong><small>30 Nov 2026, 14:02</small></td>
+                        <td>Dara Sok<small>dara@example.com</small></td>
+                        <td>
+                          <span class="cell-game"
+                            ><div class="game-logo game-logo-mlbb" style="--game: #5b7cff">
+                              <img alt="Mobile Legends: Bang Bang logo" src="../asset/mlbb_logo.jpg" />
+                            </div>
+                            MLBB</span>
+                        </td>
+                        <td>172 Diamonds</td>
+                        <td class="mono">58213490 (2011)</td>
+                        <td>ABA Pay</td>
+                        <td class="num">$2.85</td>
+                        <td>
+                          <span class="status-badge status-pending"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <circle cx="12" cy="12" r="9"></circle>
+                              <path d="M12 7v5l3 2"></path></svg
+                            ><span data-en="Pending" data-km="កំពុងរង់ចាំ">Pending</span></span
+                          >
+                        </td>
+                        <td>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                        </td>
+                      </tr>
+                      <tr class="clickable">
+                        <td><strong>#TS482115</strong><small>30 Nov 2026, 12:02</small></td>
+                        <td>Sophea Chan<small>sophea@example.com</small></td>
+                        <td>
+                          <span class="cell-game"
+                            ><div class="game-logo game-logo-mcgg" style="--game: #9965f4">
+                              <img alt="Magic Chess: Go Go logo" src="../asset/mcgg_logo.png" />
+                            </div>
+                            MCGG</span
+                          >
+                        </td>
+                        <td>325 Tokens</td>
+                        <td class="mono">77120345 (3302)</td>
+                        <td>ABA Pay</td>
+                        <td class="num">$3.85</td>
+                        <td>
+                          <span class="status-badge status-completed"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="m5 12 4 4L19 6"></path></svg
+                            ><span data-en="Completed" data-km="បានបញ្ចប់">Completed</span></span
+                          >
+                        </td>
+                        <td>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                        </td>
+                      </tr>
+                      
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="./js/orders.js"></script>
+  </body>
+</html>
