@@ -284,6 +284,9 @@ input:focus-visible {
   font-weight: 800;
   letter-spacing: -0.6px;
 }
+.admin.sidebar-preview .admin-main > .admin-page-title {
+  margin: 0 0 20px;
+}
 
 .admin-body {
   min-width: 0;

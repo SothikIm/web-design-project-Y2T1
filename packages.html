@@ -8,13 +8,68 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700;800&display=swap"
     />
+    <link rel="stylesheet" href="./css_component/sidebar.css" />
     <link rel="stylesheet" href="./css/packages.css">
   </head>
   <body>
     <!-- Admin panel: one page per section. The sidebar links between the pages;
          the current page's link has .active + aria-current="page". -->
     <div class="admin">
-      <aside class="admin-sidebar"></aside>
+      <aside class="admin-sidebar">
+        <a class="brand" href="./home.html">
+          <img src="./asset/topupStore.png" alt="topupStore logo" width="32" height="32" />
+          <span>topup<span>Store</span></span>
+          <em>Admin</em>
+        </a>
+        <nav aria-label="Admin navigation">
+          <a href="./dashboard.html" data-section="dashboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+              <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+              <rect x="3" y="16" width="7" height="5" rx="1.5"></rect>
+            </svg>
+            <span>Dashboard</span>
+          </a>
+          <a href="./oders/admin-order/orders.html" data-section="orders">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2Z"></path>
+              <path d="M9 7h6M9 11h6M9 15h4"></path>
+            </svg>
+            <span>Orders</span>
+          </a>
+          <a href="./game_control.html" data-section="games">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 7h10a5 5 0 0 1 4.8 6.4l-1 3.4a2.5 2.5 0 0 1-4.2 1L14 15h-4l-2.6 2.8a2.5 2.5 0 0 1-4.2-1l-1-3.4A5 5 0 0 1 7 7Z"></path>
+              <path d="M8 10v3M6.5 11.5h3M15.5 11h.01M17.5 12.5h.01"></path>
+            </svg>
+            <span>Games</span>
+          </a>
+          <a href="./packages.html" data-section="packages" class="active" aria-current="page">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"></path>
+              <circle cx="8" cy="8" r="1.5"></circle>
+            </svg>
+            <span>Packages &amp; prices</span>
+          </a>
+          <a href="./oders/admin-order/User.html" data-section="users">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="8" r="3.5"></circle>
+              <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"></path>
+            </svg>
+            <span>Users</span>
+          </a>
+        </nav>
+        <div class="sidebar-foot">
+          <a href="./home.html">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 10v10h16V10M3 4h18l-1.5 6h-15L3 4Z"></path>
+              <path d="M10 20v-5h4v5"></path>
+            </svg>
+            <span>View store</span>
+          </a>
+        </div>
+      </aside>
       <div class="admin-body">
         <a href="./home.html" id="goBack">go back to home</a>
         
