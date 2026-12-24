@@ -103,6 +103,7 @@ if (game) {
   // Hide server ID for games that do not use it
   if (!game.needServerId) {
     $("server-id").hidden = true;
+    $("playerForm").classList.add("no-server");
   }
 
   function cardHTML(pkg, isPopular) {
@@ -297,4 +298,13 @@ $("closeReceiptIcon").addEventListener("click", () => { $("receiptModal").hidden
 $("closeReceiptBtn").addEventListener("click", () => {
   completeOrder(lastOrderId);   // Done = paid, so the admin sees it as Completed
   $("receiptModal").hidden = true;
+
+  // Reset the order: unselect package, un-verify player. Keep the typed IDs.
+  document.querySelectorAll("input[data-price]").forEach((r) => { r.checked = false; });
+  selectedPackage = null;
+  verifiedPlayer = "";
+  $("checkMessage").textContent = "";
+  $("checkMessage").className = "";
+  $("playerValue").textContent = "Verify your player ID to see it here";
+  updateSummary();
 });
