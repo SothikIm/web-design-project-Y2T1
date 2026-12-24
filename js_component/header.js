@@ -2,6 +2,23 @@
 // Header code from page-ui.js: language button, dark mode button,
 // logged-in profile menu and logout.
 (function () {
+  // ADDED: admin/client check, from here down to window.getUserRole
+  // ===== Admin and client roles =====
+
+  // Emails listed here are admins (write them in lowercase).
+  // Everyone else is a client.
+  const userRoles = {
+    "admin@example.com": "admin",
+    "owner@example.com": "admin",
+  };
+
+  function getUserRole(email) {
+    return userRoles[email.trim().toLowerCase()] || "client";
+  }
+
+  // login.js can use this function too
+  window.getUserRole = getUserRole;
+
   // ===== Translations =====
 
   // NEW: the header words go into one shared dictionary
@@ -12,10 +29,14 @@
   Object.assign(window.componentTranslations.en, {
     aboutUs: "About us",
     login: "Log in",
+    // ADDED: English word for the admin link
+    adminPanel: "Admin panel",
   });
   Object.assign(window.componentTranslations.km, {
     aboutUs: "អំពីយើង",
     login: "ចូលគណនី",
+    // ADDED: Khmer word for the admin link
+    adminPanel: "ផ្ទាំងគ្រប់គ្រង",
   });
 
   function initializeHeader(translations) {
@@ -51,7 +72,7 @@
       });
 
       // Text with data-i18n
-        document.querySelectorAll("[data-i18n]").forEach((element) => {
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
         const translatedText = dictionary[element.dataset.i18n];
         if (translatedText !== undefined) {
           element.textContent = translatedText;
@@ -126,6 +147,15 @@
       if (signedOutOrders) signedOutOrders.hidden = isLoggedIn;
     }
 
+    // ADDED: shows or hides the admin link
+    function updateAdminVisibility(isAdmin) {
+      const adminLink = document.getElementById("adminLink");
+      if (adminLink) {
+        adminLink.hidden = !isAdmin;
+        adminLink.style.display = isAdmin ? "" : "none";
+      }
+    }
+
     // ===== What the header shows when logged in =====
 
     function updateUIForLoggedInUser(user) {
@@ -141,10 +171,13 @@
       }
 
       setElementText("userNameDisplay", user.name);
-      setElementText("userAvatar", user.name.charAt(0).toUpperCase());
+      const firstLetter = user.name.trim().charAt(0) || user.email.trim().charAt(0) || "U";
+      setElementText("userAvatar", firstLetter.toUpperCase());
       setElementText("name", user.name);
       setElementText("email", user.email);
       updateOrdersVisibility(true);
+      // ADDED: show the admin link only for admins
+      updateAdminVisibility(getUserRole(user.email) === "admin");
     }
 
     // ===== What the header shows when logged out =====
@@ -165,6 +198,8 @@
       dropdownList?.classList.remove("show");
       profileTrigger?.setAttribute("aria-expanded", "false");
       updateOrdersVisibility(false);
+      // ADDED: hide the admin link after logout
+      updateAdminVisibility(false);
     }
 
     // ===== Check for a saved user =====
@@ -243,6 +278,8 @@
 
   window.initializeHeader = initializeHeader;
 })();
+
+
 
 
 

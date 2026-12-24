@@ -54,15 +54,16 @@
 
     function handleLoginSubmit(event) {
       event.preventDefault();
-      const email = document.getElementById("loginEmail").value;
+      const email = document.getElementById("loginEmail").value.trim();
       const name = email.split("@")[0];
+      const role = window.getUserRole(email);
       const user = {
         email,
         name,
+        role,
       };
       localStorage.setItem("loggedInUser", JSON.stringify(user));
       closeModal(loginModal);
-      // CHANGED: the function now lives in header.js
       window.updateUIForLoggedInUser(user);
     }
 
