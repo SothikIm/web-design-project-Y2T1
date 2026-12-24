@@ -54,6 +54,10 @@
 
       if (languageButton) {
         languageButton.textContent = language === "en" ? "EN" : "ខ្មែរ";
+        languageButton.setAttribute(
+          "aria-label",
+          language === "en" ? "Switch language" : "ប្តូរភាសា",
+        );
       }
 
       const pageTranslations =
@@ -106,6 +110,8 @@
           input.placeholder = translatedPlaceholder;
         }
       });
+
+      window.translatePage?.(language);
     }
 
     // ===== Language button =====
@@ -171,10 +177,14 @@
       }
 
       setElementText("userNameDisplay", user.name);
-      const firstLetter = user.name.trim().charAt(0) || user.email.trim().charAt(0) || "U";
+      const displayName = user.name.trim() || user.email;
+      const firstLetter = displayName.charAt(0) || "U";
       setElementText("userAvatar", firstLetter.toUpperCase());
       setElementText("name", user.name);
       setElementText("email", user.email);
+      setElementText("adminName", displayName);
+      setElementText("adminEmail", user.email);
+      setElementText("adminAvatar", firstLetter.toUpperCase());
       updateOrdersVisibility(true);
       // ADDED: show the admin link only for admins
       updateAdminVisibility(getUserRole(user.email) === "admin");
@@ -198,6 +208,9 @@
       dropdownList?.classList.remove("show");
       profileTrigger?.setAttribute("aria-expanded", "false");
       updateOrdersVisibility(false);
+      setElementText("adminName", "Store Admin");
+      setElementText("adminEmail", "admin@topupstore.com");
+      setElementText("adminAvatar", "S");
       // ADDED: hide the admin link after logout
       updateAdminVisibility(false);
     }

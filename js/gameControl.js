@@ -68,6 +68,7 @@ function renderGame(){
     games.forEach(game => {
         addGameToGrid(game);
     });
+    window.translatePage?.(document.documentElement.lang);
 }
 
 const modalForm = document.getElementById("modalForm");

@@ -85,6 +85,15 @@ const baseTranslations = {
       pricesDescription:
         'Prices in USD · amounts in Diamonds. Popular packages also appear in the "Popular choices" row.',
       addPackage: "Add package",
+      adminDashboard: "Dashboard",
+      adminOrders: "Orders",
+      adminGames: "Games",
+      adminPackages: "Packages & prices",
+      adminUsers: "Users",
+      adminViewStore: "View store",
+      adminLogout: "Log out",
+      adminToggleTheme: "Toggle light and dark mode",
+      adminLanguageButton: "EN",
     },
     kh: {
       aboutUs: "អំពីយើង",
@@ -173,5 +182,29 @@ const baseTranslations = {
       pricesDescription:
         'តម្លៃជា USD · ចំនួនជា ពេជ្រ។ កញ្ចប់ពេញនិយមក៏បង្ហាញក្នុងជួរ «ជម្រើសពេញនិយម» ផងដែរ។',
       addPackage: "បន្ថែមកញ្ចប់",
+      adminDashboard: "ផ្ទាំងគ្រប់គ្រង",
+      adminOrders: "ការបញ្ជាទិញ",
+      adminGames: "ហ្គេម",
+      adminPackages: "កញ្ចប់ និងតម្លៃ",
+      adminUsers: "អ្នកប្រើប្រាស់",
+      adminViewStore: "មើលហាង",
+      adminLogout: "ចាកចេញ",
+      adminToggleTheme: "ប្តូររបៀបពន្លឺ និងងងឹត",
+      adminLanguageButton: "ខ្មែរ",
     },
+  };
+
+  window.translatePage = function (language = document.documentElement.lang) {
+    const languageKey = language === "km" ? "kh" : language;
+    const translations = baseTranslations[languageKey] || baseTranslations.en;
+
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+      const translated = translations[element.dataset.i18n];
+      if (translated !== undefined) element.textContent = translated;
+    });
+
+    document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+      const translated = translations[element.dataset.i18nAriaLabel];
+      if (translated !== undefined) element.setAttribute("aria-label", translated);
+    });
   };
