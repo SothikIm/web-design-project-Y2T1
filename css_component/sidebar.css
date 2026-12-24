@@ -103,7 +103,7 @@ body.dark {
   --primary-soft: #282541;
 }
 
-.admin.sidebar-preview {
+.admin {
   min-height: 100vh;
   display: grid;
   grid-template-columns: 244px minmax(0, 1fr);
@@ -233,6 +233,10 @@ body.dark {
   background: #ffffff;
 }
 
+.admin-topbar .admin-page-title {
+  margin-right: auto;
+}
+
 .sidebar-preview .admin-topbar {
   justify-content: space-between;
 }
@@ -341,7 +345,7 @@ body.dark .profile-text small {
 }
 
 @media (max-width: 820px) {
-  .admin.sidebar-preview {
+  .admin {
     min-height: 0;
     grid-template-columns: minmax(0, 1fr);
   }
@@ -368,16 +372,10 @@ body.dark .profile-text small {
   }
 
   .admin-sidebar nav a {
+    width: auto;
+    flex: 0 0 auto;
     padding: 9px 10px;
     white-space: nowrap;
-  }
-
-  .admin-sidebar nav a span {
-    display: none;
-  }
-
-  .admin-sidebar nav a.active span {
-    display: inline;
   }
 
   .sidebar-foot {

@@ -136,6 +136,8 @@ button {
 
 .profile-menu {
   position: relative;
+  border: 1px solid var(--border);
+  border-radius: 15px;
 }
 
 .profile-trigger {
@@ -147,7 +149,7 @@ button {
   border-radius: 12px;
   background: transparent;
   color: var(--text);
-  font: inherit;
+  font: 10px;
 }
 
 .profile-trigger:hover {
@@ -155,15 +157,15 @@ button {
 }
 
 .profile-avatar {
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
   flex: 0 0 auto;
   display: grid;
   place-items: center;
   border-radius: 50%;
   background: var(--surface-soft);
   color: var(--primary);
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -171,7 +173,7 @@ button {
   max-width: 140px;
   overflow: hidden;
   color: var(--text);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
