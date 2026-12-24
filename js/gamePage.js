@@ -1,4 +1,5 @@
-import { getGames } from "./gamesData.js";
+import { getGames } from "./storage.js";
+import { recordLogin } from "./usersStorage.js";
 
 const params = new URLSearchParams(window.location.search);
 const gameId = Number(params.get("id"));
@@ -24,6 +25,7 @@ function getUser() {
 
 function login(name, email) {
   localStorage.setItem("user", JSON.stringify({ name, email }));
+  recordLogin(name, email);   // add to the admin Users list
 }
 
 function logout() {
@@ -37,8 +39,7 @@ function getAllOrders() {
 }
 
 function saveOrder(id, player, pkg, payment, total) {
-  const user = getUser();
-  if (user === null) return;
+  const user = getUser();  // null for guests: still saved, so admin sees every order
 
   const orders = getAllOrders();
   orders.push({
@@ -48,10 +49,20 @@ function saveOrder(id, player, pkg, payment, total) {
     pkg,
     payment,
     total,
-    email: user.email,
+    name: user ? user.name : "Guest",
+    email: user ? user.email : "guest",
     status: "Pending",
     date: new Date().toLocaleString()
   });
+  localStorage.setItem("orders", JSON.stringify(orders));
+}
+
+// Mark an order as completed (called when the user clicks Done on the receipt)
+function completeOrder(id) {
+  const orders = getAllOrders();
+  const order = orders.find(o => o.id === id);
+  if (!order) return;
+  order.status = "Completed";
   localStorage.setItem("orders", JSON.stringify(orders));
 }
 
@@ -67,68 +78,61 @@ function getMyOrders() {
 let verifiedPlayer = "";   // set after Check ID
 let selectedPackage = null; // { label, price }
 
+// "86 diamonds (+8 bonus)" for currency packages, the code for passes
+function packageLabel(pkg) {
+  if (pkg.packagesType === "currency") {
+    const bonus = pkg.bonus ? ` (+${pkg.bonus} bonus)` : "";
+    return Number(pkg.amount).toLocaleString() + " " + game.currency + bonus;
+  }
+  return pkg.code;
+}
+
 if (game) {
   document.title = game.title + " Top-Up";
+  document.body.style.setProperty("--game-color", game.gameColor);
   $("gameTitle").textContent = game.title;
   $("summaryTitle").textContent = game.title;
   $("gameShortTitle").textContent = game.shortTitle;
   $("summaryShort").textContent = game.shortTitle;
+  $("gameCurrency").textContent = game.currency + " top-up";
   $("gameLogo").src = game.gameLogo;
   $("gameLogo").alt = game.title;
   $("summaryLogo").src = game.gameLogo;
   $("summaryLogo").alt = game.title;
 
   // Hide server ID for games that do not use it
-  if (!game.hasServer) {
+  if (!game.needServerId) {
     $("server-id").hidden = true;
   }
 
-  // Build the package cards from gamePackages
-  function makeLabel(group, name) {
-    return isNaN(name)
-      ? name                                          // "Weekly Pass"
-      : Number(name).toLocaleString() + " " + group;  // "86 diamonds"
-  }
-
-  function cardHTML(label, price, isPopular) {
+  function cardHTML(pkg, isPopular) {
+    const label = packageLabel(pkg);
     return `
       <label class="package-card">
-        <input type="radio" name="${isPopular ? "package-popular" : "package"}" value="${esc(label)}" data-price="${price}" />
+        <input type="radio" name="${isPopular ? "package-popular" : "package"}" value="${esc(pkg.code)}" data-label="${esc(label)}" data-price="${pkg.price}" />
         ${isPopular ? '<span class="popular-tag">POPULAR</span>' : ""}
         <span class="token-icon">◆</span>
         <span class="package-info"><strong>${esc(label)}</strong></span>
-        <b>$${price.toFixed(2)}</b>
+        <b>$${Number(pkg.price).toFixed(2)}</b>
         <i></i>
       </label>`;
   }
 
-  // All options
-  const box = $("packageContainer");
-  for (const group in game.gamePackages) {
-    const grid = document.createElement("div");
-    grid.className = "package-grid";
-    for (const name in game.gamePackages[group]) {
-      const price = game.gamePackages[group][name];
-      grid.innerHTML += cardHTML(makeLabel(group, name), price, false);
-    }
-    box.appendChild(grid);
-  }
+  const available = game.allPackages().filter(pkg => pkg.onSale);
 
-  // Popular choices
+  const allGrid = document.createElement("div");
+  allGrid.className = "package-grid";
+  allGrid.innerHTML = available.map(pkg => cardHTML(pkg, false)).join("");
+  $("packageContainer").appendChild(allGrid);
+
+  const popular = available.filter(pkg => pkg.popular);
   const popularGrid = document.createElement("div");
   popularGrid.className = "package-grid popular-grid";
-  for (const name of game.popular || []) {
-    for (const group in game.gamePackages) {
-      if (name in game.gamePackages[group]) {
-        const price = game.gamePackages[group][name];
-        popularGrid.innerHTML += cardHTML(makeLabel(group, name), price, true);
-      }
-    }
-  }
+  popularGrid.innerHTML = popular.map(pkg => cardHTML(pkg, true)).join("");
   $("popularContainer").appendChild(popularGrid);
 
   // Hide the popular section if the game has none
-  if (!game.popular || game.popular.length === 0) {
+  if (popular.length === 0) {
     $("popularSection").hidden = true;
   }
 } else {
@@ -153,11 +157,11 @@ document.addEventListener("change", (e) => {
   if (e.target.name === "package" || e.target.name === "package-popular") {
     // select the same package in both lists
     document.querySelectorAll("input[data-price]").forEach((r) => {
-      if (r.value === e.target.value) r.checked = true;
+      r.checked = r.value === e.target.value;
     });
 
     selectedPackage = {
-      label: e.target.value,
+      label: e.target.dataset.label,
       price: Number(e.target.dataset.price)
     };
     updateSummary();
@@ -170,13 +174,14 @@ $("playerForm").addEventListener("submit", (e) => {
   const id = $("user-id-input").value.trim();
   const server = $("server-id-input").value.trim();
 
-  if (id === "" || (game && game.hasServer && server === "")) {
+  if (id === "" || (game && game.needServerId && server === "")) {
     $("checkMessage").textContent = "Please fill in all the IDs.";
+    $("checkMessage").className = "";
     verifiedPlayer = "";
     $("playerValue").textContent = "Verify your player ID to see it here";
   } else {
-    verifiedPlayer = game && game.hasServer ? `${id} (${server})` : id;
-    $("checkMessage").textContent = "✓ Verified: Player67";
+    verifiedPlayer = game && game.needServerId ? `${id} (${server})` : id;
+    $("checkMessage").textContent = "✓ Verified: " + verifiedPlayer;
     $("checkMessage").className = "ok";
     $("playerValue").textContent = verifiedPlayer;
   }
@@ -185,6 +190,7 @@ $("playerForm").addEventListener("submit", (e) => {
 
 
 // ---------- Submit order ----------
+let lastOrderId = "";   // the order shown in the receipt
 document.querySelector(".payment-button").addEventListener("click", () => {
   if (!selectedPackage || !verifiedPlayer) return;
 
@@ -194,12 +200,13 @@ document.querySelector(".payment-button").addEventListener("click", () => {
     .parentElement.querySelector("b").textContent;
   const total = document.querySelector(".summary-total strong").textContent;
 
+  lastOrderId = orderId;
   saveOrder(orderId, verifiedPlayer, selectedPackage.label, payment, total);
 
   showReceipt({
     id: orderId,
-    game: document.querySelector("h1").textContent,
-    player: document.querySelector(".summary-player")?.textContent || String(verifiedPlayer),
+    game: game.title,
+    player: String(verifiedPlayer),
     package: selectedPackage.label,
     payment,
     total,
@@ -275,12 +282,19 @@ $("myOrdersBtn").addEventListener("click", () => {
 $("closeOrdersIcon").addEventListener("click", () => { ordersModal.hidden = true; });
 $("closeOrdersBtn").addEventListener("click", () => { ordersModal.hidden = true; });
 function showReceipt(o) {
-  rcId.textContent = o.id;
-  rcDate.textContent = new Date().toLocaleString();
-  rcGame.textContent = o.game;
-  rcPlayer.textContent = o.player;
-  rcPkg.textContent = o.package;
-  rcPay.textContent = o.payment;
-  rcTotal.textContent = o.total;
-  receiptModal.hidden = false;
+  $("rcId").textContent = o.id;
+  $("rcDate").textContent = new Date().toLocaleString();
+  $("rcGame").textContent = o.game;
+  $("rcPlayer").textContent = o.player;
+  $("rcPkg").textContent = o.package;
+  $("rcPay").textContent = o.payment;
+  $("rcTotal").textContent = o.total;
+  $("rcNote").textContent = o.note;
+  $("receiptModal").hidden = false;
 }
+
+$("closeReceiptIcon").addEventListener("click", () => { $("receiptModal").hidden = true; });
+$("closeReceiptBtn").addEventListener("click", () => {
+  completeOrder(lastOrderId);   // Done = paid, so the admin sees it as Completed
+  $("receiptModal").hidden = true;
+});

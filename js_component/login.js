@@ -61,6 +61,8 @@
         name,
       };
       localStorage.setItem("loggedInUser", JSON.stringify(user));
+      // add to the admin Users list (usersStorage.js is an ES module, so load it with import())
+      import("../js/usersStorage.js").then((m) => m.recordLogin(name, email));
       closeModal(loginModal);
       // CHANGED: the function now lives in header.js
       window.updateUIForLoggedInUser(user);
