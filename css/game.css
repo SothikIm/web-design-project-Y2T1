@@ -163,6 +163,8 @@ a { color: inherit; text-decoration: none; }
   margin-top: 21px;
 }
 .player-form label { display: grid; gap: 7px; }
+.player-form label[hidden] { display: none; }
+.player-form.no-server { grid-template-columns: 1fr auto; }
 .player-form label > span { color: var(--muted); font-size: 10px; font-weight: 700; }
 .player-form input {
   width: 100%;
@@ -573,6 +575,7 @@ a { color: inherit; text-decoration: none; }
   .product-banner .game-logo { width: 56px; height: 56px; }
   .panel { gap: 11px; padding: 19px 15px; }
   .player-form { grid-template-columns: 1fr 1fr; }
+  .player-form.no-server { grid-template-columns: 1fr; }
   .check-button { grid-column: 1 / -1; }
   .package-grid { grid-template-columns: repeat(2, 1fr); }
   .popular-grid { grid-template-columns: 1fr; }
