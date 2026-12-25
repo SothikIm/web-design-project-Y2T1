@@ -48,38 +48,16 @@ games.forEach(game => {
         </a>
     `;
 });
-//log in(acc)*
+// My orders popup
 {
   const el = (id) => document.getElementById(id);
-  const user = JSON.parse(localStorage.getItem("user"));
-
-  // Account button
-  el("homeUser").hidden = !user;
-  el("homeLogin").hidden = !!user;
-  if (user) {
-    el("homeName").textContent = el("homeName2").textContent = user.name;
-    el("homeEmail").textContent = user.email;
-    el("homeAvatar").textContent = user.name[0].toUpperCase();
-  }
-
-  el("homeLogin").onclick = () => {
-    const email = prompt("Enter your email");
-    if (!email || !email.includes("@")){
-        return;
-    }
-    localStorage.setItem("user", JSON.stringify({ name: email.split("@")[0], email }));
-    location.reload();
-  };
-
-  el("homeLogout").onclick = () => {
-    localStorage.removeItem("user");
-    location.reload();
-  };
+  const currentUser = () => JSON.parse(localStorage.getItem("loggedInUser"));
 
   // Order history
   function show(filter) {
+    const user = currentUser();
     const all = JSON.parse(localStorage.getItem("orders")) || [];
-    const mine = all.filter(o => o.email === user.email).reverse();
+    const mine = user ? all.filter(o => o.email === user.email).reverse() : [];
     const total = mine.reduce((sum, o) => sum + Number(o.total.replace(/[$,]/g, "")), 0);
 
     el("homeStats").innerHTML = `
@@ -120,7 +98,8 @@ games.forEach(game => {
     }).join("") || "<p>No orders here yet.</p>";
   }
 
-  el("homeOrders").onclick = () => {
+  if (el("homeOrders")) el("homeOrders").onclick = (e) => {
+    e.preventDefault();
     show("All");
     el("homeDialog").showModal();
   };

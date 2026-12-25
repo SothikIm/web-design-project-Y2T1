@@ -18,17 +18,19 @@ function saveUsers(users) {
 
 // Call this every time someone logs in.
 // A new email is added to the list; a known email only gets its last login updated.
-export function recordLogin(name, email) {
+export function recordLogin(name, email, role) {
+  const userRole = role === "admin" ? "admin" : "customer";
   const users = getUsers();
   const now = new Date().toISOString();
   const found = users.find(u => u.email === email);
 
   if (found) {
     found.name = name;
+    found.role = userRole;
     found.lastLogin = now;
     found.loginCount = (found.loginCount || 1) + 1;
   } else {
-    users.push({ name, email, role: "customer", status: "active", joined: now, lastLogin: now, loginCount: 1 });
+    users.push({ name, email, role: userRole, status: "active", joined: now, lastLogin: now, loginCount: 1 });
   }
   saveUsers(users);
 }

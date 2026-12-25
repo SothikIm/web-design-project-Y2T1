@@ -60,7 +60,7 @@
             <div class="admin-stack">
               <div class="toolbar">
                 <div class="segmented" role="group" aria-label="Date range">
-                  <button class="active" data-en="Last 7 days" data-km="៧ ថ្ងៃចុងក្រោយ">Last 7 days</button><button class="" data-en="Last 30 days" data-km="៣០ ថ្ងៃចុងក្រោយ">Last 30 days</button>
+                  <button class="active" data-days="7" data-en="Last 7 days" data-km="៧ ថ្ងៃចុងក្រោយ">Last 7 days</button><button class="" data-days="30" data-en="Last 30 days" data-km="៣០ ថ្ងៃចុងក្រោយ">Last 30 days</button>
                 </div>
               </div>
               <div class="kpi-grid">
@@ -80,8 +80,8 @@
                       <rect x="2.5" y="6" width="19" height="12" rx="2"></rect>
                       <circle cx="12" cy="12" r="2.5"></circle>
                       <path d="M6 9.5v5M18 9.5v5"></path></svg></span
-                  ><span class="kpi-label" data-en="Revenue" data-km="ប្រាក់ចំណូល">Revenue</span><strong>$128.18</strong
-                  ><small data-en="12 completed orders" data-km="ការបញ្ជាទិញបានបញ្ចប់ ១២">12 completed orders</small>
+                  ><span class="kpi-label" data-en="Revenue" data-km="ប្រាក់ចំណូល">Revenue</span><strong id="kpiRevenue">$0.00</strong
+                  ><small id="kpiRevenueNote"></small>
                 </div>
                 <div class="kpi">
                   <span class="kpi-icon"
@@ -98,7 +98,7 @@
                     >
                       <path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2Z"></path>
                       <path d="M9 7h6M9 11h6M9 15h4"></path></svg></span
-                  ><span class="kpi-label" data-en="Orders" data-km="ការបញ្ជាទិញ">Orders</span><strong>16</strong><small data-en="in the last 7 days" data-km="ក្នុងរយៈពេល ៧ ថ្ងៃចុងក្រោយ">in the last 7 days</small>
+                  ><span class="kpi-label" data-en="Orders" data-km="ការបញ្ជាទិញ">Orders</span><strong id="kpiOrders">0</strong><small id="kpiOrdersNote"></small>
                 </div>
                 <div class="kpi">
                   <span class="kpi-icon"
@@ -115,7 +115,7 @@
                     >
                       <path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"></path>
                       <circle cx="8" cy="8" r="1.5"></circle></svg></span
-                  ><span class="kpi-label" data-en="Avg. order value" data-km="តម្លៃបញ្ជាទិញមធ្យម">Avg. order value</span><strong>$10.68</strong
+                  ><span class="kpi-label" data-en="Avg. order value" data-km="តម្លៃបញ្ជាទិញមធ្យម">Avg. order value</span><strong id="kpiAverage">$0.00</strong
                   ><small data-en="completed orders" data-km="ការបញ្ជាទិញបានបញ្ចប់">completed orders</small>
                 </div>
                 <a class="kpi highlight" href="./oders/admin-order/orders.html">
@@ -133,7 +133,7 @@
                     >
                       <circle cx="12" cy="12" r="9"></circle>
                       <path d="M12 7v5l3 2"></path></svg></span
-                  ><span class="kpi-label" data-en="Pending orders" data-km="ការបញ្ជាទិញរង់ចាំ">Pending orders</span><strong>4</strong
+                  ><span class="kpi-label" data-en="Pending orders" data-km="ការបញ្ជាទិញរង់ចាំ">Pending orders</span><strong id="kpiPending">0</strong
                   ><small data-en="waiting to be completed" data-km="កំពុងរង់ចាំការបញ្ចប់">waiting to be completed</small>
                 </a>
               </div>
@@ -157,150 +157,7 @@
                           <th data-en="Status" data-km="ស្ថានភាព">Status</th>
                         </tr>
                       </thead>
-                      <tbody>
-                        <tr class="clickable">
-                          <td><strong>#TS690597</strong><small>30 Nov 2026, 14:02</small></td>
-                          <td>Dara Sok</td>
-                          <td>172 Diamonds</td>
-                          <td class="num">$2.85</td>
-                          <td>
-                            <span class="status-badge status-pending"
-                              ><svg
-                                width="12"
-                                height="12"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                              >
-                                <circle cx="12" cy="12" r="9"></circle>
-                                <path d="M12 7v5l3 2"></path></svg
-                              ><span data-en="Pending" data-km="កំពុងរង់ចាំ">Pending</span></span
-                            >
-                          </td>
-                        </tr>
-                        <tr class="clickable">
-                          <td><strong>#TS482115</strong><small>30 Nov 2026, 12:02</small></td>
-                          <td>Sophea Chan</td>
-                          <td>325 Tokens</td>
-                          <td class="num">$3.85</td>
-                          <td>
-                            <span class="status-badge status-completed"
-                              ><svg
-                                width="12"
-                                height="12"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                              >
-                                <path d="m5 12 4 4L19 6"></path></svg
-                              ><span data-en="Completed" data-km="បានបញ្ចប់">Completed</span></span
-                            >
-                          </td>
-                        </tr>
-                        <tr class="clickable">
-                          <td><strong>#TS482117</strong><small>30 Nov 2026, 11:02</small></td>
-                          <td>Dara Sok</td>
-                          <td>172 Diamonds</td>
-                          <td class="num">$2.85</td>
-                          <td>
-                            <span class="status-badge status-pending"
-                              ><svg
-                                width="12"
-                                height="12"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                              >
-                                <circle cx="12" cy="12" r="9"></circle>
-                                <path d="M12 7v5l3 2"></path></svg
-                              ><span data-en="Pending" data-km="កំពុងរង់ចាំ">Pending</span></span
-                            >
-                          </td>
-                        </tr>
-                        <tr class="clickable">
-                          <td><strong>#TS482116</strong><small>30 Nov 2026, 10:02</small></td>
-                          <td><span class="muted" data-en="Guest" data-km="ភ្ញៀវ">Guest</span></td>
-                          <td>660 UC</td>
-                          <td class="num">$8.95</td>
-                          <td>
-                            <span class="status-badge status-pending"
-                              ><svg
-                                width="12"
-                                height="12"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                              >
-                                <circle cx="12" cy="12" r="9"></circle>
-                                <path d="M12 7v5l3 2"></path></svg
-                              ><span data-en="Pending" data-km="កំពុងរង់ចាំ">Pending</span></span
-                            >
-                          </td>
-                        </tr>
-                        <tr class="clickable">
-                          <td><strong>#TS482114</strong><small>30 Nov 2026, 09:02</small></td>
-                          <td>Vannak Kim</td>
-                          <td>514 Diamonds</td>
-                          <td class="num">$8.15</td>
-                          <td>
-                            <span class="status-badge status-pending"
-                              ><svg
-                                width="12"
-                                height="12"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                              >
-                                <circle cx="12" cy="12" r="9"></circle>
-                                <path d="M12 7v5l3 2"></path></svg
-                              ><span data-en="Pending" data-km="កំពុងរង់ចាំ">Pending</span></span
-                            >
-                          </td>
-                        </tr>
-                        <tr class="clickable">
-                          <td><strong>#TS482113</strong><small>29 Nov 2026, 20:17</small></td>
-                          <td>Dara Sok</td>
-                          <td>706 Diamonds</td>
-                          <td class="num">$10.99</td>
-                          <td>
-                            <span class="status-badge status-completed"
-                              ><svg
-                                width="12"
-                                height="12"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                              >
-                                <path d="m5 12 4 4L19 6"></path></svg
-                              ><span data-en="Completed" data-km="បានបញ្ចប់">Completed</span></span
-                            >
-                          </td>
-                        </tr>
-                      </tbody>
+                      <tbody id="recentOrders"></tbody>
                     </table>
                   </div>
                 </section>
@@ -308,41 +165,10 @@
                   <div class="card-head">
                     <div>
                       <h2 data-en="Revenue by game" data-km="ប្រាក់ចំណូលតាមហ្គេម">Revenue by game</h2>
-                      <p data-en="Last 7 days" data-km="៧ ថ្ងៃចុងក្រោយ">Last 7 days</p>
+                      <p id="gameRange">Last 7 days</p>
                     </div>
                   </div>
-                  <ul class="game-bars">
-                    <li style="--game: #e69a2e">
-                      <div class="game-logo game-logo-pubg" style="--game: #e69a2e">
-                        <img alt="PUBG Mobile logo" src="./asset/pubg_logo.webp" />
-                      </div>
-                      <div>
-                        <div class="game-bar-label"><span>PUBG</span><strong>$73.49</strong></div>
-                        <div class="game-bar-track"><i style="width: 100%"></i></div>
-                        <small>3 <span data-en="orders" data-km="ការបញ្ជាទិញ">orders</span></small>
-                      </div>
-                    </li>
-                    <li style="--game: #5b7cff">
-                      <div class="game-logo game-logo-mlbb" style="--game: #5b7cff">
-                        <img alt="Mobile Legends: Bang Bang logo" src="./asset/mlbb_logo.jpg" />
-                      </div>
-                      <div>
-                        <div class="game-bar-label"><span>MLBB</span><strong>$38.51</strong></div>
-                        <div class="game-bar-track"><i style="width: 52.4017%"></i></div>
-                        <small>5 <span data-en="orders" data-km="ការបញ្ជាទិញ">orders</span></small>
-                      </div>
-                    </li>
-                    <li style="--game: #9965f4">
-                      <div class="game-logo game-logo-mcgg" style="--game: #9965f4">
-                        <img alt="Magic Chess: Go Go logo" src="./asset/mcgg_logo.png" />
-                      </div>
-                      <div>
-                        <div class="game-bar-label"><span>MCGG</span><strong>$16.18</strong></div>
-                        <div class="game-bar-track"><i style="width: 22.0166%"></i></div>
-                        <small>4 <span data-en="orders" data-km="ការបញ្ជាទិញ">orders</span></small>
-                      </div>
-                    </li>
-                  </ul>
+                  <ul class="game-bars" id="gameBars"></ul>
                 </section>
               </div>
             </div>
@@ -355,5 +181,6 @@
     <script>
       window.initializeHeader();
     </script>
+    <script type="module" src="./js_component/dashboard.js"></script>
   </body>
 </html>
