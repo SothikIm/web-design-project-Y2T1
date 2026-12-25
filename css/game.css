@@ -802,6 +802,17 @@ a {
   .popular-grid { 
     grid-template-columns: 1fr; 
   }
+  .container { width: min(100% - 28px, 600px); }
+  .product-page { padding-top: 24px; }
+  .product-banner { min-height: 123px; padding: 22px; }
+  .product-banner h1 { font-size: 19px; }
+  .product-banner .game-logo { width: 56px; height: 56px; }
+  .panel { gap: 11px; padding: 19px 15px; }
+  .player-form { grid-template-columns: 1fr 1fr; }
+  .player-form.no-server { grid-template-columns: 1fr; }
+  .check-button { grid-column: 1 / -1; }
+  .package-grid { grid-template-columns: repeat(2, 1fr); }
+  .popular-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 380px) {

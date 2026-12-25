@@ -54,15 +54,18 @@
 
     function handleLoginSubmit(event) {
       event.preventDefault();
-      const email = document.getElementById("loginEmail").value;
+      const email = document.getElementById("loginEmail").value.trim();
       const name = email.split("@")[0];
+      const role = window.getUserRole(email);
       const user = {
         email,
         name,
+        role,
       };
       localStorage.setItem("loggedInUser", JSON.stringify(user));
+      // add to the admin Users list (usersStorage.js is an ES module, so load it with import())
+      import("../js/usersStorage.js").then((m) => m.recordLogin(name, email));
       closeModal(loginModal);
-      // CHANGED: the function now lives in header.js
       window.updateUIForLoggedInUser(user);
     }
 

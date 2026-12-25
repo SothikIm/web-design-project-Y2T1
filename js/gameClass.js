@@ -12,15 +12,20 @@ class Game {
     this.needServerId = needServerId;
     this.khmerTitle = khmerTitle;
     this.action = action;
-    this.gamePackages = Object.fromEntries(Object.entries(gamePackages).map(([key, value]) => {
-      if(value && value.code !== undefined){
-        return [key, new Packages(value)];
+    this.gamePackages = Object.keys(gamePackages || {}).length === 0
+      ? {}
+      : Object.fromEntries(Object.entries(gamePackages).map(([key, value]) => {
+          if (value && value.code !== undefined) {
+            return [key, new Packages(value)];
+          }
+
+          return [key, Object.fromEntries(
+            Object.entries(value || {}).map(([pkgKey, pkg]) => {
+              return [pkgKey, new Packages(pkg)];
+            })
+          )];
+        }));
       }
-      return [key, Object.fromEntries(Object.entries(value || {}).map(([pkgKey, pkg]) => {
-        return [pkgKey, new Packages(pkg)];
-      }))];
-    }))
-  }
 
   get allPrices() {
     return Object.values(this.gamePackages).flatMap(value => {

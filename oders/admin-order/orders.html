@@ -9,13 +9,44 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700;800&display=swap"
     />
     <link rel="stylesheet" href="./css/orders.css" /> 
+    <link rel="stylesheet" href="../../css_component/sidebar.css" />
   </head>
   <body>
-      <a href="../../home.html">Back to home</a>
+    <div class="admin">
+      <aside class="admin-sidebar">
+        <a class="brand" href="../../home.html">
+          <img src="../../asset/topupStore.png" alt="topupStore logo" width="32" height="32" />
+          <span>topup<span>Store</span></span><em>Admin</em>
+        </a>
+        <nav aria-label="Admin navigation">
+          <a href="../../dashboard.html" data-section="dashboard"><span data-i18n="adminDashboard">Dashboard</span></a>
+          <a href="./orders.html" data-section="orders" class="active" aria-current="page"><span data-i18n="adminOrders">Orders</span></a>
+          <a href="../../game_control.html" data-section="games"><span data-i18n="adminGames">Games</span></a>
+          <a href="../../packages.html" data-section="packages"><span data-i18n="adminPackages">Packages &amp; prices</span></a>
+          <a href="./User.html" data-section="users"><span data-i18n="adminUsers">Users</span></a>
+        </nav>
+        <div class="sidebar-foot">
+          <a href="../../home.html"><span data-i18n="adminViewStore">View store</span></a>
+        </div>
+      </aside>
       <div class="admin-body">
-        
+        <header class="admin-topbar">
+          <h1 class="admin-page-title" data-i18n="adminOrders">Orders</h1>
+          <div class="topbar-right">
+            <button type="button" class="icon-button" data-i18n-aria-label="adminToggleTheme">
+              <span aria-hidden="true">◐</span>
+            </button>
+            <button type="button" class="language-button" data-i18n="adminLanguageButton">EN</button>
+            <div class="admin-profile">
+              <span class="avatar" id="adminAvatar">S</span>
+              <div class="profile-text">
+                <strong id="adminName">Store Admin</strong>
+                <small id="adminEmail">admin@topupstore.com</small>
+              </div>
+            </div>
+          </div>
+        </header>
         <main class="admin-main">
-          <h1 class="admin-page-title" data-en="Orders" data-km="ការបញ្ជាទិញ">Orders</h1>
           <!-- ===== ORDERS — Search + status/game filters. Clicking a row opens #modal-order. ===== -->
           <section class="admin-section" data-section="orders">
             <div class="admin-stack">
@@ -45,7 +76,8 @@
                   <option value="mlbb">MLBB</option>
                   <option value="mcgg">MCGG</option>
                   <option value="pubg">PUBG</option></select
-                ><span class="result-count">2 <span data-en="orders" data-km="ការបញ្ជាទិញ">orders</span></span>
+                ><span class="result-count">2 <span data-en="orders" data-km="ការបញ្ជាទិញ">orders</span></span
+                ><button id="clearOrdersBtn" type="button" style="margin-left:auto;padding:8px 14px;border-radius:10px;border:1px solid #d64545;color:#d64545;background:transparent;font-weight:700;cursor:pointer">Clear all orders</button>
               </div>
               <section class="card flush">
                 <div class="table-wrap">
@@ -64,7 +96,7 @@
                       </tr>
                     </thead>
                     <tbody>
-                      <tr class="clickable">
+                      <!-- <tr class="clickable">
                         <td><strong>#TS690597</strong><small>30 Nov 2026, 14:02</small></td>
                         <td>Dara Sok<small>dara@example.com</small></td>
                         <td>
@@ -159,7 +191,7 @@
                             <path d="m9 18 6-6-6-6"></path>
                           </svg>
                         </td>
-                      </tr>
+                      </tr> -->
                       
                     </tbody>
                   </table>
@@ -170,6 +202,9 @@
         </main>
       </div>
     </div>
-    <script src="./js/orders.js"></script>
+    <script src="../../js/translate.js"></script>
+    <script src="../../js_component/header.js"></script>
+    <script>window.initializeHeader();</script>
+    <script type="module" src="./js/orders.js"></script>
   </body>
 </html>

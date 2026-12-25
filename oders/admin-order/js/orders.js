@@ -1,5 +1,6 @@
 // Order filter
 // Lets you filter the orders table by status, game and search text.
+import ordersStorage from "./ordersStorage.js";
 
 document.addEventListener("DOMContentLoaded", function () {
   "use strict";
@@ -14,6 +15,79 @@ document.addEventListener("DOMContentLoaded", function () {
   // Stop if this page has no orders table
   if (!tableBody) return;
 
+// Logo, colour and short name for each game (keyed by the title saved in the order)
+const GAMES = {
+  "mobile legend bang bang": { code: "mlbb", label: "MLBB", name: "Mobile Legends: Bang Bang", logo: "mlbb_logo.jpg", color: "#5b7cff" },
+  "magic chess go go": { code: "mcgg", label: "MCGG", name: "Magic Chess: Go Go", logo: "mcgg_logo.png", color: "#9965f4" },
+  "pubg mobile": { code: "pubg", label: "PUBG", name: "PUBG Mobile", logo: "pubg_logo.webp", color: "#f2a900" },
+};
+
+function getGameInfo(title) {
+  const key = String(title || "").trim().toLowerCase();
+  return GAMES[key] || { code: "other", label: title || "", name: title || "", logo: "", color: "#888" };
+}
+
+function buildTable(order){
+  const g = getGameInfo(order.game);
+  const isCompleted = order.status === "completed";
+  const statusClass = isCompleted ? "status-completed" : "status-pending";
+  const statusLabel = isCompleted ? "Completed" : "Pending";
+  const statusKm = isCompleted ? "បានបញ្ចប់" : "កំពុងរង់ចាំ";
+  tableBody.innerHTML += `
+  <tr class="clickable">
+                        <td><strong>${order.id}</strong><small>${order.date}</small></td>
+                        <td>${order.customer}<small>${order.email}</small></td>
+                        <td>
+                          <span class="cell-game"
+                            ><div class="game-logo game-logo-${g.code}" style="--game: ${g.color}">
+                              ${g.logo ? `<img alt="${g.name} logo" src="../../asset/${g.logo}" />` : ""}
+                            </div>
+                            ${g.label}</span>
+                        </td>
+                        <td>${order.package}</td>
+                        <td class="mono">${order.playerId}</td>
+                        <td>${order.payment}</td>
+                        <td class="num">${order.total}</td>
+                        <td>
+                          <span class="status-badge ${statusClass}"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <circle cx="12" cy="12" r="9"></circle>
+                              <path d="M12 7v5l3 2"></path></svg
+                            ><span data-en="${statusLabel}" data-km="${statusKm}">${statusLabel}</span></span
+                          >
+                        </td>
+                        <td>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                        </td>
+                      </tr>
+`;
+}
+
+let orders = ordersStorage;
+orders.forEach(order => buildTable(order));
+
   // Get the order rows BEFORE adding the "No orders found" row
   const rows = Array.from(tableBody.querySelectorAll("tr"));
   const emptyRow = createEmptyRow();
@@ -23,6 +97,17 @@ document.addEventListener("DOMContentLoaded", function () {
   if (statusSelect) statusSelect.addEventListener("change", filterOrders);  
   if (gameSelect) gameSelect.addEventListener("change", filterOrders);
   if (searchInput) searchInput.addEventListener("input", filterOrders);
+
+  // Clear all orders (asks first, then empties the saved orders and reloads)
+  const clearBtn = document.getElementById("clearOrdersBtn");
+  if (clearBtn) {
+    clearBtn.addEventListener("click", function () {
+      if (confirm("Delete ALL orders? This cannot be undone.")) {
+        localStorage.removeItem("orders");
+        location.reload();
+      }
+    });
+  }
 
   // ----- 3. Run once when the page loads -----
   updateOrderCounts();
@@ -123,3 +208,4 @@ document.addEventListener("DOMContentLoaded", function () {
     }).length;
   }
 });
+
