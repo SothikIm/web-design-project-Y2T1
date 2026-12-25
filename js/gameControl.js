@@ -51,11 +51,11 @@ const addGameToGrid = (game) => {
             </span>
             <span data-i18n="edit">Edit</span>
         </button>
-        <button class="secondary-button packages-btn">
+        <button class="secondary-button delete-game-btn">
             <span class="material-symbols-outlined" style="font-size: 1.1rem;">
-            sell
+            delete
             </span>
-            <span data-i18n="packagesLabel">Packages</span>
+            <span data-i18n="deleteGame">Delete game</span>
         </button>
         </div>
     </article>
@@ -68,7 +68,24 @@ function renderGame(){
     games.forEach(game => {
         addGameToGrid(game);
     });
+    if (games.length === 0) {
+        gameGrid.innerHTML = `<div class="card" data-i18n="noGamesAvailable">No games available.</div>`;
+    }
     window.translatePage?.(document.documentElement.lang);
+
+const toggleBtn = document.querySelectorAll(".card .toggle");
+    toggleBtn.forEach(btn => {
+        btn.addEventListener("click", (e) => {
+            const id = Number(e.target.closest(".card").dataset.id);
+            const game = gs.getGames().find(g => g.id === id);
+            game.action = !game.action;
+            gs.updateGame(id, {action: game.action});
+            if(game.action)
+                btn.classList.add("on");
+            else
+                btn.classList.remove("on");
+        });
+    });
 }
 
 const modalForm = document.getElementById("modalForm");
@@ -210,7 +227,6 @@ modalForm.addEventListener("submit", async (e) => {
     }
     closeModal();
     renderGame();
-    console.log(gs.getGames());
 });
 
 function closeModal(){
@@ -219,39 +235,33 @@ function closeModal(){
 
 primaryBtn.addEventListener("click", () => {openModal(null)});
 
+gameGrid.addEventListener("click", e => {
+    const button = e.target.closest("button");
+    const card = button?.closest(".card");
+    if (!card) return;
+
+    const gameId = Number(card.dataset.id);
+    const game = gs.getGames().find(item => item.id === gameId);
+    if (!game) return;
+
+    if (button.classList.contains("edit-btn")) {
+        openModal(game);
+        return;
+    }
+
+    if (button.classList.contains("delete-game-btn")) {
+        const message = window.translateText?.("confirmDeleteGame")
+            ?? "Delete {game}? This also removes its packages.";
+        if (!window.confirm(message.replace("{game}", game.title))) return;
+
+        gs.deleteGame(gameId);
+        renderGame();
+    }
+});
+
 modalGame.addEventListener("click", (event) => {
     if(event.target === modalGame)
         closeModal();
 });
 
-
 renderGame();
-
-gameGrid.addEventListener("click", e => {
-    if(!e.target.closest(".edit-btn")) return;
-    const card = e.target.closest(".card");
-    const game = gs.getGames().filter(game => game.id === Number(card.dataset.id))[0];
-    openModal(game);
-})
-
-const toggleBtn = document.querySelectorAll(".card .toggle");
-toggleBtn.forEach(btn => {
-    btn.addEventListener("click", (e) => {
-        const id = Number(e.target.closest(".card").dataset.id);
-        const game = gs.getGames().find(g => g.id === id);
-        game.action = !game.action;
-        gs.updateGame(id, {action: game.action});
-        if(game.action)
-            btn.classList.add("on");
-        else
-            btn.classList.remove("on");
-    });
-});
-
-const packageBtn = document.querySelectorAll(".card .packages-btn");
-packageBtn.forEach(btn => {
-    btn.addEventListener("click", () => {
-        console.log("Hello");
-        location.href = "./pageLink.html";
-    });
-});

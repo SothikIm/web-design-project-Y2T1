@@ -30,7 +30,10 @@ function buildTabs(gameId){
         gameTabs.innerHTML += `
         <button role="tab" class="" style="--game: ${game.gameColor}" data-id="${game.id}">
             <div class="game-logo" style="--game: ${game.gameColor}">
-            <img alt="Mobile Legends: Bang Bang logo" src="${game.gameLogo}" />
+            ${game.gameLogo
+                ? `<img alt="${game.title} logo" src="${game.gameLogo}" />`
+                : `<span class="game-logo-fallback">${game.shortTitle}</span>`
+            }
             </div>
             <span>${game.shortTitle}</span><small>${game.allPackagesLength}</small>
         </button>
@@ -406,6 +409,23 @@ newPackageType.addEventListener("change", () => {
 });
 
 function renderPage(gameId){
+    games = gs.getGames();
+    if (games.length === 0) {
+        activeGame = null;
+        gameTabs.innerHTML = "";
+        cardHeader.innerHTML = "";
+        tableBody.innerHTML = `<tr><td colspan="8" data-i18n="noGamesAvailable">No games available.</td></tr>`;
+        saveOriginalSnapshot(null);
+        disableBtn("discardBtn");
+        disableBtn("saveChangeBtn");
+        window.translatePage?.(document.documentElement.lang);
+        return;
+    }
+
+    if (!games.some(game => game.id === gameId)) {
+        gameId = games[0].id;
+    }
+
     buildTabs(gameId);
 
     activeGame = getGame();
@@ -419,6 +439,6 @@ function renderPage(gameId){
     window.translatePage?.(document.documentElement.lang);
 }
 
-renderPage(1);
+renderPage(games[0]?.id ?? null);
 document.getElementById("saveChangeBtn").addEventListener("click", saveGame);
 document.getElementById("discardBtn").addEventListener("click", discardGame);

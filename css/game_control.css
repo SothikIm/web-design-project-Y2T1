@@ -371,6 +371,12 @@ input:focus-visible {
   color: var(--primary);
 }
 
+.secondary-button.delete-game-btn:hover:not(:disabled) {
+  border-color: var(--danger);
+  color: #ffffff;
+  background: var(--danger);
+}
+
 .danger-button {
   color: #ffffff;
   background: var(--danger);
