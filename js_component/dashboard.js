@@ -1,126 +1,125 @@
-//Dashbord Chart
+// Admin dashboard: fills the KPI cards, recent orders and revenue by game
+// from the same saved orders that the Orders page shows.
+import orders from "../oders/admin-order/js/ordersStorage.js"; // newest first
 
-(function () {
-  "use strict";
+const GAMES = {
+  "mobile legend bang bang": { code: "mlbb", label: "MLBB", logo: "mlbb_logo.jpg", color: "#5b7cff" },
+  "magic chess go go": { code: "mcgg", label: "MCGG", logo: "mcgg_logo.png", color: "#9965f4" },
+  "pubg mobile": { code: "pubg", label: "PUBG", logo: "pubg_logo.webp", color: "#e69a2e" },
+};
 
-  // FALLBACK dates / order counts, used only when a bar has no data-date / data-orders.
-  // Key = the day label under each bar. Best practice: put the data on the bars instead:
-  //   <g data-date="5 Dec 2026" data-orders="3" data-revenue="21.50"> ... </g>
-  var DAY_INFO = {
-    Tue: { date: "24 Nov 2026", orders: 2 },
-    Wed: { date: "25 Nov 2026", orders: 2 },
-    Thu: { date: "26 Nov 2026", orders: 1 },
-    Fri: { date: "27 Nov 2026", orders: 2 },
-    Sat: { date: "28 Nov 2026", orders: 2 },
-    Sun: { date: "29 Nov 2026", orders: 2 },
-    Mon: { date: "30 Nov 2026", orders: 1 }
-  };
+const $ = (id) => document.getElementById(id);
+let days = 7; // chosen date range
 
-  // chart geometry (from the SVG): baseline y=174 is $0, y=10 is $50, bar corner radius 4
-  var BASE_Y = 174, TOP_Y = 10, MAX_VALUE = 50, RADIUS = 4;
+function esc(text) {
+  const div = document.createElement("div");
+  div.textContent = text == null ? "" : text;
+  return div.innerHTML;
+}
 
-  document.addEventListener("DOMContentLoaded", function () {
-    var card = document.querySelector(".chart-card");
-    if (!card) return;
-    var button = card.querySelector(".card-head .text-button");
-    var chart = card.querySelector(".bar-chart");
-    var svg = chart && chart.querySelector("svg");
-    if (!button || !chart || !svg) return;
+const amount = (order) => Number(String(order.total).replace(/[$,]/g, "")) || 0;
+const money = (value) => "$" + value.toFixed(2);
+const sum = (list) => list.reduce((total, o) => total + amount(o), 0);
 
-    function lang() { return document.documentElement.lang === "km" ? "km" : "en"; }
-    function setBi(el, en, km) {
-      el.dataset.en = en;
-      el.dataset.km = km;
-      el.textContent = lang() === "km" ? km : en;
-    }
+// Text in both languages, so the language button keeps working
+function setText(element, en, km) {
+  element.dataset.en = en;
+  element.dataset.km = km;
+  element.textContent = document.documentElement.lang === "km" ? km : en;
+}
 
-    // read the bars: label + revenue
-    function readData() {
-      var rows = [];
-      svg.querySelectorAll("g").forEach(function (g) {
-        var bar = g.querySelector("path.bar");
-        var label = g.querySelector("text.axis");
-        if (!bar || !label) return;
-        var m = /V\s*([\d.]+)/.exec(bar.getAttribute("d"));
-        if (!m) return;
-        var topY = parseFloat(m[1]) - RADIUS;
-        var revenue = ((BASE_Y - topY) / (BASE_Y - TOP_Y)) * MAX_VALUE;
-        var day = label.textContent.trim();
-        // 1) data-* on the bar's <g> wins, 2) fallback list below, 3) just the day label
-        var info = DAY_INFO[day] || {};
-        var ds = g.dataset;
-        if (ds.revenue !== undefined && !isNaN(parseFloat(ds.revenue))) revenue = parseFloat(ds.revenue);
-        var orders = ds.orders !== undefined && ds.orders !== "" ? parseInt(ds.orders, 10) : info.orders;
-        rows.push({
-          day: day,
-          date: ds.date || info.date || day,
-          orders: orders,
-          revenue: Math.round(revenue * 100) / 100
-        });
-      });
-      return rows;
-    }
+// When the order was made. Old orders only have the date as text.
+function orderTime(order) {
+  if (order.createdAt) return order.createdAt;
+  const parts = String(order.date).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  // does this browser write the day before the month?
+  const dayFirst = new Date(2026, 0, 31).toLocaleDateString().startsWith("31");
+  if (parts && dayFirst) return new Date(parts[3], parts[2] - 1, parts[1]).getTime();
+  return Date.parse(order.date);
+}
 
-    var wrap = null; // the table block, built the first time it is needed
+// Orders from today and the (days - 1) days before it
+function ordersInRange() {
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+  start.setDate(start.getDate() - (days - 1));
+  return orders.filter((o) => orderTime(o) >= start.getTime());
+}
 
-    function buildTable() {
-      var rows = readData();
-      var totalRevenue = 0, totalOrders = 0;
-      rows.forEach(function (r) {
-        totalRevenue += r.revenue;
-        if (typeof r.orders === "number") totalOrders += r.orders;
-      });
+function showKpis(inRange, completed) {
+  const pending = orders.filter((o) => o.status === "pending").length;
 
-      wrap = document.createElement("div");
-      wrap.className = "table-wrap chart-table";
-      wrap.hidden = true;
+  $("kpiRevenue").textContent = money(sum(completed));
+  setText($("kpiRevenueNote"),
+    completed.length + (completed.length === 1 ? " completed order" : " completed orders"),
+    "ការបញ្ជាទិញបានបញ្ចប់ " + completed.length);
+  $("kpiOrders").textContent = inRange.length;
+  setText($("kpiOrdersNote"), "in the last " + days + " days", "ក្នុងរយៈពេល " + days + " ថ្ងៃចុងក្រោយ");
+  $("kpiAverage").textContent = money(completed.length ? sum(completed) / completed.length : 0);
+  $("kpiPending").textContent = pending;
+}
 
-      var html =
-        '<table class="data-table">' +
-        "<thead><tr>" +
-        '<th data-en="Date" data-km="កាលបរិច្ឆេទ">' + (lang() === "km" ? "កាលបរិច្ឆេទ" : "Date") + "</th>" +
-        '<th class="num" data-en="Orders" data-km="ការបញ្ជាទិញ">' + (lang() === "km" ? "ការបញ្ជាទិញ" : "Orders") + "</th>" +
-        '<th class="num" data-en="Revenue" data-km="ប្រាក់ចំណូល">' + (lang() === "km" ? "ប្រាក់ចំណូល" : "Revenue") + "</th>" +
-        "</tr></thead><tbody>";
-
-      rows.forEach(function (r) {
-        html +=
-          "<tr><td><strong>" + r.day + "</strong><small>" + r.date + "</small></td>" +
-          '<td class="num">' + (typeof r.orders === "number" ? r.orders : "–") + "</td>" +
-          '<td class="num">$' + r.revenue.toFixed(2) + "</td></tr>";
-      });
-
-      html +=
-        "</tbody><tfoot><tr>" +
-        '<td><strong data-en="Total" data-km="សរុប">' + (lang() === "km" ? "សរុប" : "Total") + "</strong></td>" +
-        '<td class="num"><strong>' + totalOrders + "</strong></td>" +
-        '<td class="num"><strong>$' + totalRevenue.toFixed(2) + "</strong></td>" +
-        "</tr></tfoot></table>";
-
-      wrap.innerHTML = html;
-      chart.insertAdjacentElement("afterend", wrap);
-    }
-
-    var showingTable = false;
-
-    button.type = "button";
-    button.setAttribute("aria-pressed", "false");
-
-    button.addEventListener("click", function () {
-      if (!wrap) buildTable();
-      showingTable = !showingTable;
-
-      chart.hidden = showingTable;
-      wrap.hidden = !showingTable;
-      button.setAttribute("aria-pressed", String(showingTable));
-
-      if (showingTable) setBi(button, "Show chart", "បង្ហាញក្រាហ្វ");
-      else setBi(button, "Show table", "បង្ហាញតារាង");
-    });
+function showRecentOrders() {
+  const body = $("recentOrders");
+  const rows = orders.slice(0, 6).map((o) => {
+    const done = o.status === "completed";
+    const label = done ? "Completed" : "Pending";
+    const labelKm = done ? "បានបញ្ចប់" : "កំពុងរង់ចាំ";
+    const shown = document.documentElement.lang === "km" ? labelKm : label;
+    return `
+      <tr class="clickable">
+        <td><strong>${esc(o.id)}</strong><small>${esc(o.date)}</small></td>
+        <td>${esc(o.customer)}</td>
+        <td>${esc(o.package)}</td>
+        <td class="num">${esc(o.total)}</td>
+        <td><span class="status-badge ${done ? "status-completed" : "status-pending"}"
+          ><span data-en="${label}" data-km="${labelKm}">${shown}</span></span></td>
+      </tr>`;
   });
-})();
+  body.innerHTML = rows.join("") ||
+    '<tr><td colspan="5" style="text-align:center;padding:32px;opacity:.7">No orders yet.</td></tr>';
+}
 
+function showGameRevenue(completed) {
+  const games = Object.entries(GAMES).map(([title, game]) => {
+    const list = completed.filter((o) => String(o.game).trim().toLowerCase() === title);
+    return { ...game, count: list.length, revenue: sum(list) };
+  });
+  games.sort((a, b) => b.revenue - a.revenue);
+  const highest = games[0].revenue || 1;
+  const word = document.documentElement.lang === "km" ? "ការបញ្ជាទិញ" : "orders";
 
+  $("gameBars").innerHTML = games.map((g) => `
+    <li style="--game: ${g.color}">
+      <div class="game-logo game-logo-${g.code}" style="--game: ${g.color}">
+        <img alt="${g.label} logo" src="./asset/${g.logo}" />
+      </div>
+      <div>
+        <div class="game-bar-label"><span>${g.label}</span><strong>${money(g.revenue)}</strong></div>
+        <div class="game-bar-track"><i style="width: ${(g.revenue / highest) * 100}%"></i></div>
+        <small>${g.count} <span data-en="orders" data-km="ការបញ្ជាទិញ">${word}</span></small>
+      </div>
+    </li>`).join("");
 
+  setText($("gameRange"), "Last " + days + " days", days + " ថ្ងៃចុងក្រោយ");
+}
 
+function render() {
+  const inRange = ordersInRange();
+  const completed = inRange.filter((o) => o.status === "completed");
+  showKpis(inRange, completed);
+  showRecentOrders();
+  showGameRevenue(completed);
+}
 
+// "Last 7 days" / "Last 30 days" buttons
+const rangeButtons = document.querySelectorAll("[data-days]");
+rangeButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    days = Number(button.dataset.days);
+    rangeButtons.forEach((b) => b.classList.toggle("active", b === button));
+    render();
+  });
+});
+
+render();

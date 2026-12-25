@@ -16,6 +16,7 @@ function loadOrders() {
     return {
       id: o.id,
       date: o.date || "",
+      createdAt: o.createdAt,
       customer: o.name || o.email || "Guest",
       email: o.email || "",
       game: o.game,

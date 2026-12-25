@@ -1,5 +1,5 @@
 const el = id => document.getElementById(id);
-const user = JSON.parse(localStorage.getItem("user"));
+const user = JSON.parse(localStorage.getItem("loggedInUser"));
 const all = JSON.parse(localStorage.getItem("orders")) || [];
 const mine = user ? all.filter(o => o.email === user.email).reverse() : [];
 
@@ -23,7 +23,7 @@ function show(filter) {
   });
 
   const list = mine.filter(o => filter === "All" || o.status === filter);
-  const empty = user ? "No orders here yet." : "Log in on the game page to see your orders.";
+  const empty = user ? "No orders here yet." : "Log in to see your orders.";
 
   el("list").innerHTML = list.map(o => {
     const [id, img] = /magic/i.test(o.game) ? [2, "mcgg_logo.png"]

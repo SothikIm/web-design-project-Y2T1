@@ -1,5 +1,4 @@
 import { getGames } from "./storage.js";
-import { recordLogin } from "./usersStorage.js";
 
 const params = new URLSearchParams(window.location.search);
 const gameId = Number(params.get("id"));
@@ -33,7 +32,7 @@ function load(key, fallback) {
   return saved === null ? fallback : JSON.parse(saved);
 }
 
-const getUser = () => load("user", null);
+const getUser = () => load("loggedInUser", null);
 const getAllOrders = () => load("orders", []);
 const saveAllOrders = (orders) => localStorage.setItem("orders", JSON.stringify(orders));
 
@@ -51,7 +50,8 @@ function saveOrder(order) {
     ...order,
     name: user ? user.name : "Guest",
     email: user ? user.email : "guest",
-    status: "Pending"
+    status: "Pending",
+    createdAt: Date.now()
   });
   saveAllOrders(orders);
 }
@@ -246,44 +246,6 @@ function finishOrder() {
   updateSummary();
 }
 
-// STEP 8: Login and logout
-function setupLogin() {
-  const user = getUser();
-
-  if (user !== null) {
-    if ($("loginBtn")) $("loginBtn").style.display = "none";
-    if ($("userBox")) $("userBox").style.display = "flex";
-    setText("userName", user.name);
-    setText("userNameMenu", user.name);
-    setText("userEmail", user.email);
-    setText("userAvatar", user.name.charAt(0).toUpperCase());
-  }
-
-  on("loginBtn", "click", () => hide("loginModal", false));
-  on("continueGuestBtn", "click", () => hide("loginModal"));
-  on("closeLoginIcon", "click", () => hide("loginModal"));
-
-  on("loginForm", "submit", (e) => {
-    e.preventDefault();
-    const email = $("loginEmail").value.trim();
-    const name = email.split("@")[0];
-    localStorage.setItem("user", JSON.stringify({ name, email }));
-    recordLogin(name, email);   // add to the admin Users list
-    location.reload();
-  });
-
-  on("logoutBtn", "click", () => {
-    localStorage.removeItem("user");
-    location.reload();
-  });
-
-  on("userChip", "click", () => hide("userDropdown", !$("userDropdown").hidden));
-
-  document.addEventListener("click", (e) => {
-    if ($("userBox") && !$("userBox").contains(e.target)) hide("userDropdown");
-  });
-}
-
 // STEP 9: My orders
 function orderHTML(o) {
   return `
@@ -314,7 +276,6 @@ function showMyOrders() {
 if (game) {
   showGameInfo();
   showPackages();
-  setupLogin();
 
   on("myOrdersBtn", "click", showMyOrders);
   on("closeOrdersIcon", "click", () => hide("ordersModal"));
