@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My orders - Topup Store</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Noto+Sans+Khmer:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="./css/myorders.css">
+</head>
+<body>
+  <main>
+    <div class="top">
+      <a href="./home.html">← All games</a>
+      <!-- <button id="logout">Log out</button> -->
+    </div>
+
+    <div class="head">
+      <div>
+        <h1>Order history</h1>
+        <p>Every top-up you've made with this account.</p>
+      </div>
+      <div id="stats"></div>
+    </div>
+
+    <div id="tabs">
+      <button data-filter="All">All <span></span></button>
+      <button data-filter="Pending">Pending <span></span></button>
+      <button data-filter="Completed">Completed <span></span></button>
+    </div>
+
+    <div id="list"></div>
+  </main>
+
+  <script src="./js/myorders.js"></script>
+</body>
+</html>

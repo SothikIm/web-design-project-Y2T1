@@ -9,18 +9,47 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700;800&display=swap"
     />
     <link rel="stylesheet" href="./css/packages.css">
+    <link rel="stylesheet" href="./css_component/sidebar.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
   </head>
   <body>
     <!-- Admin panel: one page per section. The sidebar links between the pages;
          the current page's link has .active + aria-current="page". -->
     <div class="admin">
-      <aside class="admin-sidebar"></aside>
+      <aside class="admin-sidebar">
+        <a class="brand" href="./home.html">
+          <img src="./asset/topupStore.png" alt="topupStore logo" width="32" height="32" />
+          <span>topup<span>Store</span></span><em>Admin</em>
+        </a>
+        <nav aria-label="Admin navigation">
+          <a href="./dashboard.html" data-section="dashboard"><span data-i18n="adminDashboard">Dashboard</span></a>
+          <a href="./oders/admin-order/orders.html" data-section="orders"><span data-i18n="adminOrders">Orders</span></a>
+          <a href="./game_control.html" data-section="games"><span data-i18n="adminGames">Games</span></a>
+          <a href="./packages.html" data-section="packages" class="active" aria-current="page"><span data-i18n="adminPackages">Packages &amp; prices</span></a>
+          <a href="./oders/admin-order/User.html" data-section="users"><span data-i18n="adminUsers">Users</span></a>
+        </nav>
+        <div class="sidebar-foot">
+          <a href="./home.html"><span data-i18n="adminViewStore">View store</span></a>
+        </div>
+      </aside>
       <div class="admin-body">
-        <a href="./home.html" id="goBack">go back to home</a>
-        
-        <!-- top bar adimin -->
+        <header class="admin-topbar">
+          <h1 class="admin-page-title" data-i18n="adminPackages">Packages &amp; prices</h1>
+          <div class="topbar-right">
+            <button type="button" class="icon-button" data-i18n-aria-label="adminToggleTheme">
+              <span aria-hidden="true">◐</span>
+            </button>
+            <button type="button" class="language-button" data-i18n="adminLanguageButton">EN</button>
+            <div class="admin-profile">
+              <span class="avatar" id="adminAvatar">S</span>
+              <div class="profile-text">
+                <strong id="adminName">Store Admin</strong>
+                <small id="adminEmail">admin@topupstore.com</small>
+              </div>
+            </div>
+          </div>
+        </header>
         <main class="admin-main">
-          <h1 class="admin-page-title" data-i18n="packagesTitle">Packages &amp; prices</h1>
           <!-- ===== PACKAGES & PRICES — Game tabs on top; editable table. .save-bar gets .visible when there are unsaved changes. ===== -->
           <section class="admin-section" data-section="packages">
             <div class="admin-stack">
@@ -187,6 +216,9 @@
         </dialog>
       </div>
     </div>
+    <script src="./js/translate.js"></script>
+    <script src="./js_component/header.js"></script>
+    <script>window.initializeHeader();</script>
     <script type="module" src="./js/packages.js"></script>
   </body>
 </html>

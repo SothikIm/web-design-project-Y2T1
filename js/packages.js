@@ -30,7 +30,10 @@ function buildTabs(gameId){
         gameTabs.innerHTML += `
         <button role="tab" class="" style="--game: ${game.gameColor}" data-id="${game.id}">
             <div class="game-logo" style="--game: ${game.gameColor}">
-            <img alt="Mobile Legends: Bang Bang logo" src="${game.gameLogo}" />
+            ${game.gameLogo
+                ? `<img alt="${game.title} logo" src="${game.gameLogo}" />`
+                : `<span class="game-logo-fallback">${game.shortTitle}</span>`
+            }
             </div>
             <span>${game.shortTitle}</span><small>${game.allPackagesLength}</small>
         </button>
@@ -124,19 +127,9 @@ function createTableRow(pkg, currentGame){
         </td>
         <td>
         <button class="icon-button small" aria-label="Delete package">
-            <svg
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            >
-            <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path>
-            </svg>
+            <span class="material-symbols-outlined" style="font-size: 15px;">
+              delete
+            </span>
         </button>
         </td>
     </tr>
@@ -281,15 +274,18 @@ gameTabs.addEventListener("click", e => {
 });
 
 // check when click to go other page without save update
-const goBack = document.getElementById("goBack");
 const stayBtn = document.getElementById("stayBtn");
 const leaveBtn = document.getElementById("leaveBtn");
+let pendingNavigation = null;
 
-goBack.addEventListener("click", e => {
-    if (!document.getElementById("saveChangeBtn").disabled) {
-        e.preventDefault();
-        confirmModal.showModal();
-    }
+document.querySelectorAll(".admin-sidebar a[href]").forEach(link => {
+    link.addEventListener("click", e => {
+        if (!document.getElementById("saveChangeBtn").disabled) {
+            e.preventDefault();
+            pendingNavigation = link.href;
+            confirmModal.showModal();
+        }
+    });
 });
 
 stayBtn.addEventListener("click", () => {
@@ -299,7 +295,7 @@ stayBtn.addEventListener("click", () => {
 leaveBtn.addEventListener("click", () => {
     discardGame();
     confirmModal.close();
-    location.href = goBack.href;
+    if (pendingNavigation) location.href = pendingNavigation;
 });
 
 // Modal elements
@@ -413,6 +409,23 @@ newPackageType.addEventListener("change", () => {
 });
 
 function renderPage(gameId){
+    games = gs.getGames();
+    if (games.length === 0) {
+        activeGame = null;
+        gameTabs.innerHTML = "";
+        cardHeader.innerHTML = "";
+        tableBody.innerHTML = `<tr><td colspan="8" data-i18n="noGamesAvailable">No games available.</td></tr>`;
+        saveOriginalSnapshot(null);
+        disableBtn("discardBtn");
+        disableBtn("saveChangeBtn");
+        window.translatePage?.(document.documentElement.lang);
+        return;
+    }
+
+    if (!games.some(game => game.id === gameId)) {
+        gameId = games[0].id;
+    }
+
     buildTabs(gameId);
 
     activeGame = getGame();
@@ -423,8 +436,9 @@ function renderPage(gameId){
     createTableData(activeGame);
 
     checkGameChanges(activeGame);
+    window.translatePage?.(document.documentElement.lang);
 }
 
-renderPage(1);
+renderPage(games[0]?.id ?? null);
 document.getElementById("saveChangeBtn").addEventListener("click", saveGame);
 document.getElementById("discardBtn").addEventListener("click", discardGame);

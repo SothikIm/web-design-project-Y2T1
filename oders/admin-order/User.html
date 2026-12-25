@@ -9,11 +9,44 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700;800&display=swap"
     />
     <link rel="stylesheet" href="./css/users.css" /> 
+    <link rel="stylesheet" href="../../css_component/sidebar.css" />
   </head>
   <body>
-        <a href="../../home.html">Back to home</a>
+    <div class="admin">
+      <aside class="admin-sidebar">
+        <a class="brand" href="../../home.html">
+          <img src="../../asset/topupStore.png" alt="topupStore logo" width="32" height="32" />
+          <span>topup<span>Store</span></span><em>Admin</em>
+        </a>
+        <nav aria-label="Admin navigation">
+          <a href="../../dashboard.html" data-section="dashboard"><span data-i18n="adminDashboard">Dashboard</span></a>
+          <a href="./orders.html" data-section="orders"><span data-i18n="adminOrders">Orders</span></a>
+          <a href="../../game_control.html" data-section="games"><span data-i18n="adminGames">Games</span></a>
+          <a href="../../packages.html" data-section="packages"><span data-i18n="adminPackages">Packages &amp; prices</span></a>
+          <a href="./User.html" data-section="users" class="active" aria-current="page"><span data-i18n="adminUsers">Users</span></a>
+        </nav>
+        <div class="sidebar-foot">
+          <a href="../../home.html"><span data-i18n="adminViewStore">View store</span></a>
+        </div>
+      </aside>
+      <div class="admin-body">
+        <header class="admin-topbar">
+          <h1 class="admin-page-title" data-i18n="adminUsers">Users</h1>
+          <div class="topbar-right">
+            <button type="button" class="icon-button" data-i18n-aria-label="adminToggleTheme">
+              <span aria-hidden="true">◐</span>
+            </button>
+            <button type="button" class="language-button" data-i18n="adminLanguageButton">EN</button>
+            <div class="admin-profile">
+              <span class="avatar" id="adminAvatar">S</span>
+              <div class="profile-text">
+                <strong id="adminName">Store Admin</strong>
+                <small id="adminEmail">admin@topupstore.com</small>
+              </div>
+            </div>
+          </div>
+        </header>
         <main class="admin-main">
-          <h1 class="admin-page-title">Users</h1>
           <!-- ===== USERS — Role is a read-only badge (.role-badge.role-customer / .role-admin). 'Change role' opens #modal-role; 'Add user' opens #modal-user. ===== -->
           <section class="admin-section" data-section="users">
             <div class="admin-stack">
@@ -214,6 +247,11 @@
             </div>
           </section>
         </main>
+      </div>
+    </div>
+    <script src="../../js/translate.js"></script>
+    <script src="../../js_component/header.js"></script>
+    <script>window.initializeHeader();</script>
     <script type="module" src="./js/users.js"></script>
   </body>
 </html>
