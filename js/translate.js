@@ -94,6 +94,9 @@ const baseTranslations = {
       adminLogout: "Log out",
       adminToggleTheme: "Toggle light and dark mode",
       adminLanguageButton: "EN",
+      deleteGame: "Delete game",
+      confirmDeleteGame: "Delete {game}? This also removes its packages.",
+      noGamesAvailable: "No games available.",
     },
     kh: {
       aboutUs: "អំពីយើង",
@@ -191,6 +194,9 @@ const baseTranslations = {
       adminLogout: "ចាកចេញ",
       adminToggleTheme: "ប្តូររបៀបពន្លឺ និងងងឹត",
       adminLanguageButton: "ខ្មែរ",
+      deleteGame: "លុបហ្គេម",
+      confirmDeleteGame: "លុប {game} មែនទេ? កញ្ចប់របស់ហ្គេមនេះក៏នឹងត្រូវលុបដែរ។",
+      noGamesAvailable: "មិនមានហ្គេមទេ។",
     },
   };
 
@@ -207,4 +213,9 @@ const baseTranslations = {
       const translated = translations[element.dataset.i18nAriaLabel];
       if (translated !== undefined) element.setAttribute("aria-label", translated);
     });
+  };
+
+  window.translateText = function (key, language = document.documentElement.lang) {
+    const languageKey = language === "km" ? "kh" : language;
+    return baseTranslations[languageKey]?.[key] ?? baseTranslations.en[key] ?? key;
   };
