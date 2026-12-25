@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Top-Up</title>
+    <link rel="stylesheet" href="./css/game.css" />
+    <style>[hidden] { display: none !important; }</style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <link rel="stylesheet" href="./css_component/header.css" />
     <link rel="stylesheet" href="./css/game.css" />
     <style>
@@ -56,9 +59,30 @@
     <main>
       <section class="product-page">
         <div class="container">
-          <a class="back-button" href="./home.html" data-i18n="allGames">← All games</a>
 
+          <!-- Top bar: back link + login -->
+          <div class="top-bar" style="display:flex;justify-content:space-between;align-items:center;">
+            <a class="back-button" href="./home.html">← All games</a>
+            <div id="userBox" style="display:none;position:relative;">
+              <button id="loginBtn" type="button">Log in</button>
+              <button id="userChip" type="button"><span id="userAvatar"></span> <span id="userName"></span></button>
+              <div id="userDropdown" hidden style="position:absolute;right:0;top:100%;background:#fff;padding:12px;border:1px solid #ddd;border-radius:12px;z-index:10;">
+                <b id="userNameMenu"></b>
+                <p id="userEmail"></p>
+                <button id="myOrdersBtn" type="button">My orders</button>
+                <button id="logoutBtn" type="button">Log out</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Banner: filled by gamePage.js -->
           <div class="product-banner">
+            <img class="game-logo" id="gameLogo" alt="" />
+
+            <div class="banner-copy">
+              <span id="gameShortTitle"></span>
+              <h1 id="gameTitle"></h1>
+              <p>Top-up</p>
             <img class="game-logo" id="gameLogo" src="" alt="" />
             <div class="banner-copy">
               <span id="gameShortTitle"></span>
@@ -70,6 +94,8 @@
 
           <div class="checkout-layout">
             <div class="checkout-main">
+
+              <!-- 1. Player information -->
               <section class="panel">
                 <span class="number-badge">1</span>
                 <div class="panel-content">
@@ -77,6 +103,7 @@
                     <h2>Player information</h2>
                     <p>Enter your game details to verify your account.</p>
                   </div>
+
                   <form class="player-form" id="playerForm">
                     <label id="user-id">
                       <span>Game ID</span>
@@ -86,12 +113,14 @@
                       <span>Server ID</span>
                       <input type="text" inputmode="numeric" placeholder="Enter server ID" id="server-id-input" />
                     </label>
+
                     <button class="check-button" type="submit">Check ID</button>
                     <p id="checkMessage"></p>
                   </form>
                 </div>
               </section>
 
+              <!-- 2. Popular choices: built by gamePage.js -->
               <section class="panel" id="popularSection">
                 <span class="number-badge">2</span>
                 <div class="panel-content">
@@ -99,14 +128,38 @@
                     <h2>Popular choices</h2>
                     <p>Most purchased by players this week.</p>
                   </div>
+
                   <div id="popularContainer"></div>
                 </div>
               </section>
 
+              <!-- 3. All packages: built by gamePage.js -->
               <section class="panel">
                 <span class="number-badge">3</span>
                 <div class="panel-content">
                   <div class="panel-heading">
+                    <h2 id="all-title">All top-up options</h2>
+                    <p>Choose the amount you want to receive.</p>
+                  </div>
+
+                  <div id="packageContainer"></div>
+                </div>
+              </section>
+
+            <!--4. Weekly-->
+            <section class="panel" id="passSection">
+              <span class="number-badge">4</span>
+              <div class="panel-content">
+                <div class="panel-heading">
+                  <h2 id="pass-title">Weekly & passes</h2>
+                  <p>Choose a pass.</p>
+                </div>
+                <div id="passContainer"></div>
+              </div>
+            </section>
+          </div>
+
+            <!-- Order summary -->
                     <h2>All top-up options</h2>
                     <p>Choose the amount you want to receive.</p>
                   </div>
@@ -127,6 +180,18 @@
               </div>
 
               <div class="summary-details">
+                <div id="player-id-server">
+                  <span>Player</span>
+                  <span id="playerValue">Verify your player ID to see it here</span>
+                </div>
+                <div id="package-selected">
+                  <span>Package</span>
+                  <span id="packageValue">No package selected yet</span>
+                </div>
+              </div>
+
+              <h3 class="payment-heading">Payment method</h3>
+
                 <div><span>Player</span><span id="playerValue">Verify your player ID to see it here</span></div>
                 <div><span>Package</span><span id="packageValue">No package selected yet</span></div>
               </div>
@@ -159,6 +224,48 @@
       </section>
     </main>
 
+    <!-- Receipt -->
+    <div id="receiptModal" class="receipt-overlay" hidden>
+      <div class="receipt">
+        <h2>✓ Order Submitted</h2>
+        <p class="muted" id="rcDate"></p>
+        <hr>
+        <div class="row"><span>Order ID</span><b id="rcId"></b></div>
+        <div class="row"><span>Game</span><b id="rcGame"></b></div>
+        <div class="row"><span>Player</span><b id="rcPlayer"></b></div>
+        <div class="row"><span>Package</span><b id="rcPkg"></b></div>
+        <div class="row"><span>Payment</span><b id="rcPay"></b></div>
+        <hr>
+        <div class="row total"><span>Total</span><b id="rcTotal"></b></div>
+        <button onclick="document.getElementById('receiptModal').hidden = true">Done</button>
+      </div>
+    </div>
+
+    <!-- Login modal -->
+    <div id="loginModal" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:20;">
+      <div style="background:#fff;padding:24px;border-radius:16px;min-width:300px;position:relative;">
+        <button id="closeLoginIcon" type="button" style="position:absolute;top:8px;right:12px;">✕</button>
+        <h3>Log in</h3>
+        <form id="loginForm">
+          <input type="email" id="loginEmail" placeholder="Email" required />
+          <button type="submit">Log in</button>
+        </form>
+        <button id="continueGuestBtn" type="button">Continue as guest</button>
+      </div>
+    </div>
+
+    <!-- My orders modal -->
+    <div id="ordersModal" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:20;">
+      <div style="background:#fff;padding:24px;border-radius:16px;min-width:320px;max-height:80vh;overflow:auto;position:relative;">
+        <button id="closeOrdersIcon" type="button" style="position:absolute;top:8px;right:12px;">✕</button>
+        <h3>My orders</h3>
+        <div id="ordersList"></div>
+        <button id="closeOrdersBtn" type="button">Close</button>
+      </div>
+    </div>
+    <script type="module" src="./js/gamePage.js"></script>
+  </body>
+</html>
     <!-- Login popup -->
     <div class="modal-backdrop" id="loginModal" hidden>
       <div class="modal-card">
